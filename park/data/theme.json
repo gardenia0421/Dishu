@@ -1,0 +1,191 @@
+{
+  "colors": {
+    "background-app": "#1a2e1e",
+    "background-surface": "#F5F1E6",
+    "text-primary": "#FDFBF7",
+    "text-secondary": "#A3B5AA",
+    "text-on-surface": "#1a2e1e",
+    "accent-macaron-green": "#B4D4B9",
+    "accent-water": "#7BC9C2",
+    "border-subtle": "#2D4732",
+    "park-grass-base": "#A8C46A",
+    "park-grass-highlight": "#C3D98B",
+    "park-stone-warm": "#D6CFC7",
+    "park-wood-warm": "#8B5A2B",
+    "park-skyline": "#9BB2BF",
+    "clay-warm-terracotta": "#D9937E",
+    "clay-yellow-warm": "#E8C172"
+  },
+  "cssVariables": {
+    "--content-max-width": "1200px",
+    "--nav-height": "0px",
+    "--radius-base": "16px",
+    "--radius-full": "9999px",
+    "--park-fog-color": "#DCE8E1",
+    "--park-sun-color": "#FFF7E6"
+  },
+  "typography-language": {
+    "display": {
+      "family": "LXGW WenKai TC",
+      "purpose": "Water calligraphy titles and handwritten notebook entries",
+      "coverage": "Simplified Chinese, Traditional Chinese, Latin",
+      "weights": [400],
+      "source_type": "Google Fonts API",
+      "source_locator": "https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400&display=swap",
+      "fallback": "\"Kaiti SC\", STKaiti, \"AR PL UKai CN\", serif"
+    },
+    "body": {
+      "family": "Noto Sans SC",
+      "purpose": "UI text, dialogues, HUD, and general reading",
+      "coverage": "Simplified Chinese, Traditional Chinese, Japanese, Latin",
+      "weights": [300, 400],
+      "source_type": "Google Fonts API",
+      "source_locator": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400&display=swap",
+      "fallback": "\"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", sans-serif"
+    },
+    "mono": {
+      "family": "Roboto Mono",
+      "purpose": "Extremely thin English subtitles",
+      "coverage": "Latin",
+      "weights": [100],
+      "source_type": "Google Fonts API",
+      "source_locator": "https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@100&display=swap",
+      "fallback": "monospace"
+    }
+  },
+  "typography": {
+    "roles": {
+      "display": {
+        "font-family": "\"LXGW WenKai TC\", \"Kaiti SC\", STKaiti, serif",
+        "font-size": "80px",
+        "font-weight": "400",
+        "line-height": "1.2",
+        "letter-spacing": "0.05em"
+      },
+      "mono": {
+        "font-family": "\"Roboto Mono\", monospace",
+        "font-size": "16px",
+        "font-weight": "100",
+        "line-height": "1.5",
+        "letter-spacing": "0.3em"
+      },
+      "h2": {
+        "font-family": "\"LXGW WenKai TC\", \"Kaiti SC\", STKaiti, serif",
+        "font-size": "32px",
+        "font-weight": "400",
+        "line-height": "1.3",
+        "letter-spacing": "0.02em"
+      },
+      "h3": {
+        "font-family": "\"Noto Sans SC\", \"PingFang SC\", sans-serif",
+        "font-size": "24px",
+        "font-weight": "400",
+        "line-height": "1.4",
+        "letter-spacing": "0.02em"
+      },
+      "body": {
+        "font-family": "\"Noto Sans SC\", \"PingFang SC\", sans-serif",
+        "font-size": "16px",
+        "font-weight": "300",
+        "line-height": "1.6",
+        "letter-spacing": "0.01em"
+      },
+      "body-lg": {
+        "font-family": "\"Noto Sans SC\", \"PingFang SC\", sans-serif",
+        "font-size": "18px",
+        "font-weight": "400",
+        "line-height": "1.6",
+        "letter-spacing": "0.01em"
+      },
+      "caption": {
+        "font-family": "\"Noto Sans SC\", \"PingFang SC\", sans-serif",
+        "font-size": "14px",
+        "font-weight": "300",
+        "line-height": "1.5",
+        "letter-spacing": "0.02em"
+      }
+    }
+  },
+  "spacing": {
+    "spacing-micro": "4px",
+    "spacing-tight": "8px",
+    "spacing-snug": "12px",
+    "spacing-base": "16px",
+    "spacing-comfortable": "24px",
+    "spacing-loose": "32px",
+    "spacing-section": "48px",
+    "spacing-macro": "64px"
+  },
+  "visual-signature": {
+    "global-canvas": {
+      "paint": "background-app",
+      "description": "Deep ink green (#1a2e1e) serving as the immersive backdrop for the water calligraphy."
+    },
+    "water-ink": {
+      "paint": "text-primary",
+      "description": "Creamy white liquid water mark, used for the central calligraphy title. High-refraction gel appearance via shader/canvas effects."
+    },
+    "clay-surface": {
+      "paint": "background-surface",
+      "description": "Warm beige and macaron green matte low-poly elements, used for 3D environment, softly rounded."
+    },
+    "lowpoly-park-terrain": {
+      "paint": "park-grass-base",
+      "description": "Undulating low-poly rolling hills with layered yellow-green (#A8C46A/#C3D98B) highlights and warm contact shadows."
+    },
+    "morning-dew-materials": {
+      "paint": "accent-water",
+      "description": "Translucent water droplets and liquid trails with refractive highlights and subtle specular bounce."
+    }
+  },
+  "motion": {
+    "particle-repel": {
+      "duration": "0.4s",
+      "easing": "cubic-bezier(0.175, 0.885, 0.32, 1.275)",
+      "description": "GSAP particle repel effect when cursor hovers over the water text."
+    },
+    "spring-bounce": {
+      "duration": "0.6s",
+      "easing": "cubic-bezier(0.34, 1.56, 0.64, 1)",
+      "description": "Elastic bounce for character selection and 3D camera zoom."
+    },
+    "water-evaporation": {
+      "duration": "2s",
+      "easing": "ease-out",
+      "description": "GSAP timeline fade out transition, mimicking water evaporating sequentially."
+    },
+    "camera-glide": {
+      "duration": "1.2s",
+      "easing": "power2.out",
+      "description": "Smooth first-person camera transition when entering park, picking character, or focusing on foraging."
+    }
+  },
+  "accessibility": {
+    "contrast_pairs": [
+      {
+        "usage": "text-primary.on-app",
+        "foreground": "--text-primary",
+        "background": "--background-app",
+        "content_kind": "text"
+      },
+      {
+        "usage": "text-secondary.on-app",
+        "foreground": "--text-secondary",
+        "background": "--background-app",
+        "content_kind": "text"
+      },
+      {
+        "usage": "text-on-surface.on-surface",
+        "foreground": "--text-on-surface",
+        "background": "--background-surface",
+        "content_kind": "text"
+      },
+      {
+        "usage": "clay-terracotta.on-surface",
+        "foreground": "--clay-warm-terracotta",
+        "background": "--background-surface",
+        "content_kind": "ui_component"
+      }
+    ]
+  }
+}
