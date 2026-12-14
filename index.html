@@ -269,7 +269,7 @@ body.opening-gate{overflow:hidden}
 @media(max-width:495px){.weather-desk{grid-template-columns:1fr}.sky-sample{height:63px}}
 @media(prefers-reduced-motion:reduce){#lab .sky-cloud,#lab .ground-weather i{animation:none}#lab,.sky-sample,.sky-orb,.ground-weather{transition:none}}
 .gallery-stage{cursor:default}
-.gate-hint{position:absolute;top:calc(50% + clamp(48px,13vh,116px));left:50%;transform:translateX(-50%);z-index:99;opacity:var(--orbit-visible,0);padding:.38rem .72rem;border-radius:20px;background:#18352eec;color:#fff6dd;white-space:nowrap;pointer-events:none;font:600 13px/1.3 "Microsoft YaHei",sans-serif;box-shadow:0 3px 14px #152b2866}
+.gate-hint{position:absolute;top:calc(50% + clamp(48px,13vh,116px));left:50%;transform:translateX(-50%);z-index:99;opacity:var(--orbit-visible,0);color:#e0e8d8;white-space:nowrap;pointer-events:none;font:600 12px/1.3 "Segoe UI","Microsoft YaHei",sans-serif;letter-spacing:.2em;text-shadow:0 1px 8px #1c332c99}
 .gallery-touch-tip{display:none}
 @media(pointer:coarse){.gallery-mouse-tip{display:none}.gallery-touch-tip{display:inline}}
 .park{position:relative;isolation:isolate;min-height:100svh;overflow:hidden}
@@ -321,7 +321,7 @@ window.addEventListener("pageshow",()=>{
 <filter id="gallery-wave-soft" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".018 .044" numOctaves="1" seed="3"/><feDisplacementMap in="SourceGraphic" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter>
 </defs></svg><div class="intro gallery-intro" id="intro" inert>
   <div class="gallery-head"><p class="english-note" lang="en">Writing on stone</p><h2 data-hand><span class="title-label">认识地书</span></h2><p>水字聚成照片。移动鼠标或左右滑动，让照片群转起来。点开照片看细节，或推开中央的白门。</p></div>
-  <div class="gallery-stage" id="gallery-stage" aria-label="地书照片"><div class="orbit-core"><button type="button" class="orbit-gate" id="park-gate" aria-label="打开门，走进公园" aria-describedby="gate-hint"><span class="door-face" aria-hidden="true"><i class="door-handle"></i></span></button></div><span class="gate-hint" id="gate-hint">↑ 推开白门 · 走进公园</span></div>
+  <div class="gallery-stage" id="gallery-stage" aria-label="地书照片"><div class="orbit-core"><button type="button" class="orbit-gate" id="park-gate" aria-label="打开门，走进公园" aria-describedby="gate-hint"><span class="door-face" aria-hidden="true"><i class="door-handle"></i></span></button></div><span class="gate-hint" id="gate-hint">↑ 推开白门</span></div>
   
 </div>
 </div></section>
