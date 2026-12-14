@@ -230,7 +230,7 @@ body.opening-gate{overflow:hidden}
 #park.camera-close::before{transform:scale(1.24);filter:brightness(.68)}
 .cast{height:clamp(250px,46vw,490px);perspective:900px}
 .cast .actor{width:clamp(66px,15%,200px);height:51%;bottom:21%;scale:1;transition:scale .82s cubic-bezier(.2,1.24,.34,1),opacity .55s;transform-origin:50% 80%}
-.cast .actor img{filter:grayscale(1) contrast(.88) drop-shadow(0 9px 5px #15241988);transition:filter .26s}
+.cast .actor img{filter:drop-shadow(0 9px 5px #15241988);transition:filter .26s}
 .cast .actor:is(:hover,:focus-visible,[aria-pressed="true"]) img{filter:drop-shadow(0 9px 6px #11201988)}
 .cast.has-selection .actor[aria-pressed="false"]{opacity:0;pointer-events:none}
 .cast .actor[aria-pressed="true"]{scale:1.63;z-index:3}
@@ -268,7 +268,33 @@ body.opening-gate{overflow:hidden}
 @keyframes weather-leaf{to{left:105%;transform:translateY(27px) rotate(540deg)}}
 @media(max-width:495px){.weather-desk{grid-template-columns:1fr}.sky-sample{height:63px}}
 @media(prefers-reduced-motion:reduce){#lab .sky-cloud,#lab .ground-weather i{animation:none}#lab,.sky-sample,.sky-orb,.ground-weather{transition:none}}
-</style><script>
+.gallery-stage{cursor:default}
+.gate-hint{position:absolute;top:calc(50% + clamp(48px,13vh,116px));left:50%;transform:translateX(-50%);z-index:99;opacity:var(--orbit-visible,0);padding:.38rem .72rem;border-radius:20px;background:#18352eec;color:#fff6dd;white-space:nowrap;pointer-events:none;font:600 13px/1.3 "Microsoft YaHei",sans-serif;box-shadow:0 3px 14px #152b2866}
+.gallery-touch-tip{display:none}
+@media(pointer:coarse){.gallery-mouse-tip{display:none}.gallery-touch-tip{display:inline}}
+.park{position:relative;isolation:isolate;min-height:100svh;overflow:hidden}
+.park-world{position:absolute;inset:0;z-index:-1;visibility:hidden;pointer-events:none}
+.park-world canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.park-world canvas:active{cursor:grabbing}
+.park-world:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#233d31c4,transparent 34%,transparent 66%,#223b2bbd)}
+.park .stage-head,.park .cast,.park .toolbar{pointer-events:none}
+.park .actor,.park .toolbar a,.park .toolbar button{pointer-events:auto}
+.park-look{position:absolute;right:4vw;top:7.8rem;z-index:2;display:flex;gap:.4rem}
+.park-look button,.park-points button{background:#f4ead2;color:#263f32;border:1px solid #f8efd6;box-shadow:0 3px 12px #243b3655}
+.park-points{position:absolute;inset:0;pointer-events:none;z-index:2}
+.park-points button{position:absolute;translate:-50% -50%;pointer-events:auto;white-space:nowrap}
+.park .park-hud{display:none}
+.park-hunting .park-hud{display:flex;position:absolute;z-index:3;bottom:5vh;left:5vw;right:5vw;justify-content:space-between;align-items:center;pointer-events:none}
+.park-hunting .cast,.park-hunting .cast-toolbar{display:none}
+.park-hunting .park-world{z-index:0;visibility:visible;pointer-events:auto;animation:park-world-arrive .64s ease-out both}
+@keyframes park-world-arrive{from{opacity:0;transform:scale(1.045)}to{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.park-hunting .park-world{animation:none}}
+.park-hunting .stage-head{position:relative;z-index:3}
+.park-hunting .park-hud a{pointer-events:auto}
+.park-progress{padding:.55rem .85rem;border-radius:2rem;background:#263f32;color:#fff3d8}
+#gallery-stage .photo-tile{padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:hidden}
+#gallery-stage .photo-tile img{border-radius:0;filter:url(#gallery-scroll-wave)}
+#gallery-stage .photo-tile:focus-visible{outline:2px solid #fcf3d9;outline-offset:4px}</style><script>
 history.scrollRestoration="manual";
 window.addEventListener("pageshow",()=>{
   if(location.hash) history.replaceState(history.state,"",location.href.split("#")[0]);
@@ -282,17 +308,21 @@ window.addEventListener("pageshow",()=>{
 <section class="story" id="story">
 <div class="sticky"><div class="backdrop"></div><div class="gallery-wash" id="gallery-wash"></div><canvas id="drops" aria-hidden="true"></canvas>
 <div class="cover" id="cover"><span class="english-note" lang="en">Writing with water</span><h1 id="title" aria-label="留字几时？"><svg class="liquid" aria-hidden="true" viewBox="0 0 900 300"><defs><filter id="goo"><feGaussianBlur stdDeviation="8"></feGaussianBlur><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 24 -10"></feColorMatrix></filter><filter id="ripple"><feTurbulence result="water-noise" baseFrequency=".013 .035" numOctaves="2" seed="4"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="water-noise" scale="7"></feDisplacementMap></filter></defs><g fill="#e8e6d5" filter="url(#goo)"><text filter="url(#ripple)" font-size="124" font-weight="900" text-anchor="middle" x="450" y="180">留字几时？</text><g id="liquid-drops"></g><circle cx="-100" cy="-100" id="cursorDrop" r="32"></circle></g></svg></h1><p>一笔清水落在石板上。<br>你能在它干透前读完吗？<small>向下滚动，看水字散开。</small></p></div>
-<div class="intro gallery-intro" id="intro" inert>
-  <div class="gallery-head"><p class="english-note" lang="en">Writing on stone</p><h2 data-hand><span class="title-label">认识地书</span></h2><p>在公园里，人们用清水在地上写字。拖动照片群转一圈，点开照片看细节，拖动或点击中央的门进入公园。</p></div>
-  <div class="gallery-stage" id="gallery-stage" aria-label="地书照片"><div class="orbit-core"><button type="button" class="orbit-gate" id="park-gate" aria-label="打开门，走进公园"><span class="door-face" aria-hidden="true"><i class="door-handle"></i></span></button></div></div>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs>
+<filter id="gallery-scroll-wave" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".025 .065" numOctaves="1" seed="3"/><feDisplacementMap id="scroll-displacement" in="SourceGraphic" scale="0" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="gallery-wave" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".018 .044" numOctaves="1" seed="3"/><feDisplacementMap in="SourceGraphic" scale="15" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="gallery-wave-soft" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".018 .044" numOctaves="1" seed="3"/><feDisplacementMap in="SourceGraphic" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter>
+</defs></svg><div class="intro gallery-intro" id="intro" inert>
+  <div class="gallery-head"><p class="english-note" lang="en">Writing on stone</p><h2 data-hand><span class="title-label">认识地书</span></h2><p>水字聚成照片。移动鼠标或左右滑动，让照片群转起来。点开照片看细节，或推开中央的白门。</p></div>
+  <div class="gallery-stage" id="gallery-stage" aria-label="地书照片"><div class="orbit-core"><button type="button" class="orbit-gate" id="park-gate" aria-label="打开门，走进公园" aria-describedby="gate-hint"><span class="door-face" aria-hidden="true"><i class="door-handle"></i></span></button></div><span class="gate-hint" id="gate-hint">↑ 推开白门 · 走进公园</span></div>
   
 </div>
 </div></section>
 <section class="scene park" id="park">
-<div class="stage-head"><p class="english-note" lang="en">Meet the writers</p><h2 data-hand><span class="title-label">走进公园</span></h2><p>看看公园里的每个人。点中角色，跟着它走近石板。</p></div>
+<div class="stage-head"><p class="english-note" lang="en">Meet the writers</p><h2 data-hand><span class="title-label">走进公园</span></h2><p class="park-instruction">先选一位同行角色，再一起去公园里找材料。</p></div>
 <div class="cast" id="cast"></div>
-<div class="toolbar"><a href="#collect" class="action primary">去找材料</a><div class="cast-controls"><button id="previous-role" type="button" aria-label="上一个角色">‹</button><button id="next-role" type="button" aria-label="下一个角色">›</button><button id="overview" type="button">看看其他角色</button><button id="cast-auto" type="button" aria-pressed="true">暂停轮播</button></div><span id="role-status" role="status" style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden"></span></div>
-</section>
+<div class="toolbar cast-toolbar"><a href="#collect" class="action primary">去找材料</a><div class="cast-controls"><button id="previous-role" type="button" aria-label="上一个角色">‹</button><button id="next-role" type="button" aria-label="下一个角色">›</button><button id="overview" type="button">看看其他角色</button><button id="cast-auto" type="button" aria-pressed="true">暂停轮播</button></div><span id="role-status" role="status" style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden"></span></div>
+<div class="park-hud"><span class="park-progress" aria-live="polite">材料袋 0 / 3</span><a class="action primary park-assemble" href="#assembly" hidden>去组装 →</a></div></section>
 <section class="scene collect" id="collect">
 <div class="stage-head"><p class="english-note" lang="en">Look around</p><h2 data-hand><span class="title-label">拾起一支笔</span></h2><p>拨开叶子、压一压海绵，再从线团里抽出一段棉线。</p></div>
 <div class="hunt"><button id="fallen-leaf" type="button">拨开落叶</button><button class="item" hidden aria-pressed="false"><canvas class="material-art" data-drawing="branch" aria-hidden="true"></canvas>拖出树枝</button><button class="item" aria-pressed="false"><canvas class="material-art" data-drawing="sponge" aria-hidden="true"></canvas>压一压海绵</button><button class="item" aria-pressed="false"><canvas class="material-art" data-drawing="thread" aria-hidden="true"></canvas>抽出棉线</button></div>
@@ -450,7 +480,7 @@ function animateStory(now) {
     water.beginPath();water.arc(x+Math.sin(now/1250+i)*10,y+Math.cos(now/1700+i)*7,1+(i%5)*.5,0,Math.PI*2);water.fill();
   }
   if (progress>.04 && progress<.96) {
-    const scatter=ease((progress-.05)/.41), gather=ease((progress-.45)/.45);
+    const scatter=ease((progress-.05)/.41), gather=ease((progress-.34)/.44);
     water.globalAlpha=dissolve*(1-ease((progress-.73)/.23))*.9;
     water.beginPath();
     for(const point of particles) {
@@ -600,6 +630,15 @@ const tiles=layout.map(([x,y,z,size],index)=>{
     tile.type="button";
     tile.setAttribute("aria-label",item[1]);
     tile.append(photo);
+    tile.addEventListener("pointerenter",()=>{
+      if(motion.matches)return;
+      photo.getAnimations().forEach(animation=>animation.cancel());
+      photo.animate([
+        {filter:"url(#gallery-wave)",transform:"scale(1.045) skewX(-1.1deg)"},
+        {filter:"url(#gallery-wave-soft)",transform:"scale(1.025) skewX(.45deg)",offset:.55},
+        {filter:"url(#gallery-scroll-wave)",transform:"scale(1)"}
+      ],{duration:760,easing:"ease-out"});
+    });
     tile.onclick=()=>{
       
       byId("detail-image").src=item[0];
@@ -611,7 +650,7 @@ const tiles=layout.map(([x,y,z,size],index)=>{
     };
   }else{tile.setAttribute("aria-hidden","true");}
   galleryStage.append(tile);
-  return {tile,x,y,z,size,scatterX:Math.sin(index*2.14)*.55,scatterY:Math.cos(index*1.63)*.62};
+  return {tile,index,x,y,z,size,scatterX:Math.sin(index*2.14)*.55,scatterY:Math.cos(index*1.63)*.62};
 });
 byId("detail-close").onclick=()=>detail.close();
 detail.addEventListener("click",event=>{
@@ -667,7 +706,8 @@ galleryStage.addEventListener("keydown",event=>{
 function renderGallery(progress){
   const gathering=ease((progress-.43)/.49);
   const tilesVisible=ease((progress-.33)/.24);
-  const photographs=ease((progress-.66)/.27);
+  const refraction=motion.matches?0:10*Math.sin(Math.PI*clamp((progress-.52)/.43));
+  byId("scroll-displacement").setAttribute("scale",refraction.toFixed(2));
   intro.style.visibility=progress>.32?"visible":"hidden";
   intro.inert=progress<.84;
   intro.style.opacity=tilesVisible; byId("gallery-stage").style.setProperty("--orbit-visible",ease((progress-.65)/.23));
@@ -679,7 +719,8 @@ function renderGallery(progress){
   const tileWidth=Math.max(48,Math.min(radiusX*.55,radiusY*.55,176));
   const tileHeight=tileWidth*1.23;
   for(const entry of tiles){
-    const {tile,x,y,z,size,scatterX,scatterY}=entry;
+    const {tile,index,x,y,z,size,scatterX,scatterY}=entry;
+    const develop=ease((progress-.52-index*.008)/.38);
     const worldX=x+(1-gathering)*scatterX*2.2;
     const worldY=y+(1-gathering)*scatterY*2.1;
     const angleY=galleryYaw*gathering,angleX=(galleryPitch+.29)*gathering;
@@ -690,7 +731,7 @@ function renderGallery(progress){
     const perspective=1/(1-rotatedZ*.26);
     const px=rotatedX*radiusX*perspective,py=rotatedY*radiusY*perspective;
     const tiltY=(rotatedX*42)*gathering; const tiltX=(rotatedY*-23 + depth*8)*gathering;
-    tile.style.cssText="--tilt-x:"+tiltX+"deg;--tilt-y:"+tiltY+"deg;--shade:"+mix(.43,1,clamp((rotatedZ+1)/1.5))+";--x:"+px+"px;--y:"+py+"px;--angle:"+(rotatedX*angleX*14+z*9)+"deg;--size:"+(size*perspective*mix(.59,1,gathering))+";--tile-width:"+tileWidth+"px;--tile-height:"+tileHeight+"px;--photo-opacity:"+photographs+";z-index:"+Math.round(50+rotatedZ*38);
+    tile.style.cssText="--tilt-x:"+tiltX+"deg;--tilt-y:"+tiltY+"deg;--shade:"+mix(.43,1,clamp((rotatedZ+1)/1.5))+";--x:"+px+"px;--y:"+py+"px;--angle:"+(rotatedX*angleX*14+z*9)+"deg;--size:"+(size*perspective*mix(.025,1,develop))+";--tile-width:"+tileWidth+"px;--tile-height:"+tileHeight+"px;--photo-opacity:"+develop+";opacity:"+develop+";z-index:"+Math.round(50+rotatedZ*38);
     entry.screenX=galleryStage.offsetLeft+galleryStage.clientWidth/2+px;
     entry.screenY=galleryStage.offsetTop+galleryStage.clientHeight/2+py;
   }
@@ -730,7 +771,7 @@ function updatePortraits(){
 }
 function selectActor(index){
   if(selected===index)return;
-  selected=index;
+  selected=index; roleScene.dispatchEvent(new CustomEvent("park-role",{detail:index}));
   role=roles[index];
   changeWriter(index);
   byId("role-status").textContent="已选择 "+role;
@@ -740,7 +781,7 @@ function selectActor(index){
   updatePortraits();
   syncAuto();
 }
-function clearActorPreview(){
+function clearActorPreview(){ roleScene.dispatchEvent(new CustomEvent("park-role",{detail:-1}));
   selected=-1;
   cast.classList.remove("has-selection");
   roleScene.classList.remove("camera-close");
@@ -1154,7 +1195,198 @@ save.onclick=()=>{
   try{localStorage.setItem(archiveKey,JSON.stringify(records));}catch{}
   renderRecords();location.hash="archive";
 };
-</script><script>const handStrokes={
+(()=>{
+roleScene.addEventListener("park-role",({detail})=>{
+ parkTargetHeight=[1.62,1.48,1.64,1.75,1.19,1.57,1.76,.56,.42][detail] ?? 1.66;
+});
+// A small perspective renderer for the park, using the site's existing Canvas support.
+const parkView = document.createElement("div");
+parkView.className = "park-world";
+parkView.innerHTML = '<canvas aria-hidden="true"></canvas><div class="park-points"></div><div class="park-look" aria-label="环视公园"><button type="button" aria-label="向左看">←</button><button type="button" aria-label="向右看">→</button></div>';
+const parkCanvas = parkView.querySelector("canvas");
+const parkContext = parkCanvas.getContext("2d");
+const parkPoints = parkView.querySelector(".park-points");
+roleScene.prepend(parkView);
+const parkFaces = [];
+let parkYaw = 0, parkPitch = -.07, parkHeight = 1.66, parkTargetHeight = 1.66;
+let parkHunting = false, parkDrag;
+function parkBox(x,y,z,w,h,d,colors,faces=parkFaces){
+  const a=[x-w/2,y,z-d/2], b=[x+w/2,y,z-d/2], c=[x+w/2,y,z+d/2], e=[x-w/2,y,z+d/2];
+  const [A,B,C,E]=[a,b,c,e].map(([u,v,t])=>[u,v+h,t]);
+  [[a,b,B,A],[b,c,C,B],[c,e,E,C],[e,a,A,E],[A,B,C,E]].forEach((p,i)=>faces.push([p,colors[i%colors.length]]));
+}
+function parkClay(x,y,z,rx,ry,rz,colors,faces=parkFaces){
+  const rings=[-.99,-.52,0,.53,.99].map((v,j)=>Array.from({length:8},(_,i)=>{
+    const a=(i+j*.14)*Math.PI/4, r=Math.sqrt(1-v*v);
+    return [x+rx*r*Math.cos(a),y+ry*v,z+rz*r*Math.sin(a)];
+  }));
+  for(let j=0;j<4;j++)for(let i=0;i<8;i++){
+    const n=(i+1)%8;
+    faces.push([[rings[j][i],rings[j][n],rings[j+1][n],rings[j+1][i]],colors[(i+Math.floor((4-j)*.8))%colors.length]]);
+  }
+}
+const trunk=["#624a36","#755940","#967050"], leaf=["#63794a","#839353","#a4ae69","#738b52","#909e5e"];
+const paving=["#a59778","#ccbc96","#dacba4"];
+for(let row=0;row<18;row++)for(let col=-2;col<=2;col++)parkBox(col*.83,-.085,1+row*.9,.8,.085,.87,paving.slice(row%2));
+for(let i=0;i<50;i++){
+  const angle=i*2.399, distance=10+(i*7%23);
+  const x=Math.sin(angle)*distance,z=Math.cos(angle)*distance;
+  if(Math.abs(x)<2.8&&z>0)continue;
+  const h=2+(i%7)*.24;
+  parkBox(x,0,z,.26,h,.26,trunk);
+  parkClay(x,h+.5,z,1.55,1.26,1.4,leaf);
+  parkClay(x+.85,h+.22,z-.2,.88,.88,1,leaf);
+}
+for(let i=0;i<84;i++){
+  const a=i*2.399, r=2+(i*13%79)/4, x=Math.sin(a)*r,z=Math.cos(a)*r;
+  if(Math.abs(x)>2.4||z<0)parkClay(x,.1,z,.22+i%4*.13,.16+i%3*.11,.34,leaf);
+}
+// Bench and swing set based on the supplied playground photographs.
+for(const x of [-.75,.75])parkBox(x,.02,6,.11,.47,.47,trunk);
+for(let i=0;i<3;i++)parkBox(0,.45,5.77+i*.14,1.9,.07,.12,trunk);
+for(let i=0;i<2;i++)parkBox(0,.67+i*.17,6.24,1.9,.12,.08,trunk);
+const rail=["#536b73","#64828a","#93a9a1"];
+for(const x of [3.2,7.4])for(const z of [8.1,9.4])parkBox(x,0,z,.13,2.7,.13,rail);
+parkBox(5.3,2.69,8.76,4.45,.13,.15,["#a58a50","#b9a55b","#d0b971"]);
+for(const x of [4.25,6.27]){
+  for(const dx of [-.32,.32])parkBox(x+dx,.62,8.76,.025,2.1,.025,trunk);
+  parkBox(x,.58,8.76,.78,.095,.33,["#a7634d","#bc795a","#cc8b65"]);
+}
+const stations=[
+  {x:-2.9,z:4, y:.85, label:["掰下枯枝","拾起树枝"],done:"已拾取树枝"},
+  {x:2.7,z:4.1,y:.48,label:["拨开草丛","拾起海绵"],done:"已拾取海绵"},
+  {x:0,z:5.55,y:.34,label:["拉出椅脚边的线头","收起棉线"],done:"已拾取棉线"}
+];
+for(const [i,spot] of stations.entries()){
+  spot.step=0;
+  spot.button=document.createElement("button");
+  spot.button.type="button";
+  spot.button.hidden=true;
+  spot.button.textContent=spot.label[0];
+  parkPoints.append(spot.button);
+  spot.button.onclick=()=>{
+    if(spot.step===0){
+      spot.step=1;
+      spot.button.textContent=spot.label[1];
+      return;
+    }
+    collectMaterial(materialButtons[i]);
+    spot.step=2;
+    spot.button.textContent=spot.done;
+    spot.button.disabled=true;
+    document.querySelector(".park-progress").textContent="材料袋 "+collected+" / 3";
+    if(collected===3)document.querySelector(".park-assemble").hidden=false;
+  };
+}
+function startParkHunt(event){
+  event.preventDefault();
+  if(!cast.classList.contains("has-selection")){
+    byId("role-status").textContent="请先选一位同行角色";
+    roleScene.querySelector(".park-instruction").textContent="请先点选一位同行角色。";
+    cast.querySelector("button")?.focus({preventScroll:true});
+    return;
+  }
+  parkHunting=true;
+  roleScene.classList.add("park-hunting");
+  roleScene.querySelector(".park-instruction").textContent="拖动环视 · 点击树边、草丛和长椅附近的提示。";
+  parkCanvas.focus({preventScroll:true});
+}
+roleScene.querySelector('a[href="#collect"]').addEventListener("click",startParkHunt);
+parkCanvas.tabIndex=0;
+parkCanvas.setAttribute("aria-label","公园视角，可用方向键环视");
+parkCanvas.removeAttribute("aria-hidden");
+parkCanvas.addEventListener("pointerdown",e=>{
+  if(!e.isPrimary || e.button!==0)return;
+  parkDrag={id:e.pointerId,x:e.clientX,y:e.clientY};
+  parkCanvas.setPointerCapture(e.pointerId);
+});
+parkCanvas.addEventListener("pointermove",e=>{
+  if(parkDrag?.id!==e.pointerId)return;
+  parkYaw-=(e.clientX-parkDrag.x)*.006;
+  parkPitch=Math.max(-.75,Math.min(.55,parkPitch+(e.clientY-parkDrag.y)*.005));
+  parkDrag={id:e.pointerId,x:e.clientX,y:e.clientY};
+});
+parkCanvas.addEventListener("lostpointercapture",()=>{parkDrag=null;});
+parkCanvas.addEventListener("keydown",e=>{
+  if(e.key==="ArrowLeft"||e.key==="ArrowRight"){
+    e.preventDefault();
+    parkYaw+=e.key==="ArrowLeft"?-.35:.35;
+  }
+});
+parkView.querySelectorAll(".park-look button").forEach((button,i)=>button.onclick=()=>{parkYaw+=(i===0?-1:1)*.48;});
+function drawPark(){
+  requestAnimationFrame(drawPark);
+  if(!parkHunting)return;
+  const box=parkView.getBoundingClientRect();
+  if(box.bottom<0 || box.top>innerHeight || !box.width || !parkContext)return;
+  const scale=Math.min(devicePixelRatio,1.5);
+  const w=Math.round(box.width*scale),h=Math.round(box.height*scale);
+  if(parkCanvas.width!==w||parkCanvas.height!==h){parkCanvas.width=w;parkCanvas.height=h;}
+  parkHeight+=(parkTargetHeight-parkHeight)*.075;
+  const ctx=parkContext,f=Math.max(w*.58,h*.72),sin=Math.sin(parkYaw),cos=Math.cos(parkYaw);
+  const sp=Math.sin(parkPitch),cp=Math.cos(parkPitch);
+  const sky=ctx.createLinearGradient(0,0,0,h);
+  sky.addColorStop(0,"#c7d0a1");sky.addColorStop(.65,"#f0dbc0");sky.addColorStop(1,"#c5c893");
+  ctx.fillStyle=sky;ctx.fillRect(0,0,w,h);
+  const horizon=h*.51+f*Math.tan(parkPitch);
+  const grass=ctx.createLinearGradient(0,Math.min(h-1,horizon),0,h);
+  grass.addColorStop(0,"#99a16d");grass.addColorStop(1,"#677b49");
+  ctx.fillStyle=grass;ctx.fillRect(0,Math.max(0,horizon),w,h);
+  function camera([x,y,z]){
+    const d=z*cos+x*sin,v=y-parkHeight;
+    return [x*cos-z*sin,v*cp-d*sp,d*cp+v*sp];
+  }
+  const project=([x,y,z])=>[w/2+f*x/z,h*.51-f*y/z];
+  const extra=[];
+  for(const [i,spot] of stations.entries()){
+    if(spot.step===2)continue;
+    if(i===0){
+      parkBox(spot.x,.01,spot.z,.33,1.8,.34,trunk,extra);
+      parkClay(spot.x,2.24,spot.z,1,.85,.84,leaf,extra);
+      parkBox(spot.x+(spot.step?.15:.35),spot.step?.08:.78,spot.z,.58,.1,.13,trunk,extra);
+    }
+    if(i===1){
+      parkBox(spot.x,.08,spot.z,.43,.23,.33,["#c88742","#d7a252","#e4bd6e"],extra);
+      if(!spot.step)for(let n=0;n<5;n++)parkClay(spot.x+(n-2)*.24,.25,spot.z-.22,.35,.38,.25,leaf,extra);
+    }
+    if(i===2)parkClay(spot.x,.13,spot.z,.17,.14,.16,["#9a694c","#be8967","#e2af80"],extra);
+  }
+  const layers=[];
+  for(const [vertices,color] of parkFaces.concat(extra)){
+    const view=vertices.map(camera);
+    const clipped=[];
+    view.forEach((a,i)=>{
+      const b=view[(i+1)%view.length];
+      if(a[2]>=.2)clipped.push(a);
+      if((a[2]>=.2)!==(b[2]>=.2)){
+        const t=(.2-a[2])/(b[2]-a[2]);
+        clipped.push(a.map((v,j)=>v+(b[j]-v)*t));
+      }
+    });
+    if(clipped.length<3)continue;
+    const pixels=clipped.map(project);
+    if(pixels.every(p=>p[0]<0)||pixels.every(p=>p[0]>w)||pixels.every(p=>p[1]<0)||pixels.every(p=>p[1]>h))continue;
+    layers.push([view.reduce((sum,p)=>sum+p[2],0)/view.length,pixels,color]);
+  }
+  layers.sort((a,b)=>b[0]-a[0]);
+  for(const [depth,pixels,color] of layers){
+    ctx.beginPath();
+    pixels.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));
+    ctx.closePath();
+    ctx.fillStyle=color;ctx.fill();
+    ctx.fillStyle="rgba(240,222,188,"+Math.min(.58,Math.max(0,(depth-6)/65))+")";ctx.fill();
+  }
+  for(const spot of stations){
+    const p=camera([spot.x,spot.y,spot.z]);
+    const [x,y]=p[2]>.2?project(p):[-1,-1];
+    spot.button.hidden=!parkHunting||x<w*.06||x>w*.94||y<h*.18||y>h*.9;
+    spot.button.style.left=x/scale+"px";
+    spot.button.style.top=y/scale+"px";
+  }
+}
+requestAnimationFrame(drawPark);
+
+})();</script><script>const handStrokes={
 认:"M6 4l3 4M3 12l7-1-1 14 5-4M23 5q-1 15-10 23M22 15q3 7 9 11",
 识:"M5 4l5 4M3 12l7-2v15l5-4M15 8l13-1-1 12-11 1zM19 22l-5 6M24 22l6 5",
 地:"M2 13l11-1M8 6l-1 16M2 24l12-4M16 10l15-5-2 12-4-1M23 3l-1 17M16 7l-1 19q4 4 15 1l1-4",
