@@ -310,7 +310,7 @@ window.addEventListener("pageshow",()=>{
   if(location.hash) history.replaceState(history.state,"",location.href.split("#")[0]);
   window.scrollTo({top:0,left:0,behavior:"instant"});
 },{once:true});
-</script><script defer src="./park-walk.js"></script><style>.park-walk{position:fixed;inset:0;z-index:9999;overflow:hidden;touch-action:none;opacity:0;transition:opacity .65s;background:transparent}.park-walk canvas{display:block}.walk-info,.park-walk button{position:absolute;bottom:5%;background:#22392de8;color:#fff9df;border:0;border-radius:12px;padding:12px 18px;font:15px system-ui}.walk-info{left:5%}.walk-info output{margin-left:1em}.walk-info i{display:block;height:2px;margin-top:7px;background:linear-gradient(to right,#e2eab7 var(--distance),#ffffff40 0)}.park-walk button{right:5%;cursor:pointer}</style></head>
+</script></head>
 <body class="park-locked">
 <header><a class="moon" href="#top" aria-label="返回封面"></a><a href="#archive">水迹档案</a></header>
 
@@ -1289,13 +1289,25 @@ for(const [i,spot] of stations.entries()){
   };
 }
 const foragingFrame = byId("ojo-foraging");
-let enteringForaging = false;
-async function enterForaging(index){
- if(index<0||enteringForaging)return;
- enteringForaging=true;
- const finish=()=>{history.replaceState(history.state,"","#collect");byId("collect").scrollIntoView({behavior:"instant"});foragingFrame.focus({preventScroll:true})};
- try{if(motion.matches)finish();else await window.parkWalk({index,portrait:actors[index].portrait,finish})}
- catch(error){console.warn("入园转场",error);finish()}finally{enteringForaging=false}
+let pendingParkRole=null, parkReady=false;
+function sendParkRole(){
+  if(!parkReady || pendingParkRole===null)return;
+  foragingFrame.contentWindow.postMessage({type:"park-enter",index:pendingParkRole},"*");
+  pendingParkRole=null;
+}
+window.addEventListener("message",event=>{
+  if(event.source!==foragingFrame.contentWindow || event.data?.type!=="park-ready")return;
+  parkReady=true;
+  sendParkRole();
+});
+function enterForaging(index){
+  if(index<0)return;
+  pendingParkRole=index;
+  sendParkRole();
+  history.replaceState(history.state,"","#collect");
+  byId("collect").scrollIntoView({behavior:"instant"});
+  foragingFrame.focus({preventScroll:true});
+  if(!motion.matches)foragingFrame.animate([{opacity:0},{opacity:1}],{duration:600});
 }
 roleScene.querySelector('a[href="#collect"]').addEventListener("click", event => {
   event.preventDefault();
