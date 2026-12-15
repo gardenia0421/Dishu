@@ -1300,14 +1300,55 @@ window.addEventListener("message",event=>{
   parkReady=true;
   sendParkRole();
 });
-function enterForaging(index){
-  if(index<0)return;
-  pendingParkRole=index;
-  sendParkRole();
-  history.replaceState(history.state,"","#collect");
-  byId("collect").scrollIntoView({behavior:"instant"});
-  foragingFrame.focus({preventScroll:true});
-  if(!motion.matches)foragingFrame.animate([{opacity:0},{opacity:1}],{duration:600});
+let walkingIntoPark=false;
+async function enterForaging(index){
+  if(index<0 || walkingIntoPark)return;
+  walkingIntoPark=true;
+  const overlay=document.createElement("div");
+  try{
+    if(!motion.matches){
+      const bounds=actors[index].portrait.getBoundingClientRect();
+      const photo=document.createElement("div");
+      const figure=new Image();
+      figure.src=stills[index];
+      overlay.className="role-handoff";
+      overlay.style.pointerEvents="none";
+      overlay.style.background="transparent";
+      photo.className="role-handoff-scenery";
+      photo.style.backgroundImage=getComputedStyle(roleScene,"::before").backgroundImage;
+      photo.style.filter="brightness(.68)";
+      figure.style.cssText="object-position:center bottom;transform-origin:center bottom";
+      Object.assign(figure.style,{left:bounds.left+"px",top:bounds.top+"px",width:bounds.width+"px",height:bounds.height+"px"});
+      overlay.append(photo,figure);
+      document.body.append(overlay);
+      const dx=innerWidth/2-bounds.left-bounds.width/2;
+      const dy=innerHeight*.66-bounds.bottom;
+      const scale=innerHeight*.335/Math.min(bounds.height,bounds.width*actors[index].portrait.naturalHeight/actors[index].portrait.naturalWidth);
+      photo.animate([
+        {transform:"scale(1.24)"},
+        {transform:"scale(1.34) translateX(-3%) rotate(-1deg)",opacity:1,offset:.37},
+        {transform:"scale(1.54) translateX(-12%) rotate(-3deg)",opacity:0}
+      ],{duration:1850,easing:"ease-in-out",fill:"forwards"});
+      figure.animate(Array.from({length:13},(_,i)=>{
+        const t=i/12;
+        const step=Math.sin(t*Math.PI*4);
+        return {
+          transform:"translate("+dx*t+"px,"+(dy*t-Math.abs(step)*5)+"px) rotate("+step*1.8+"deg) scale("+(1+(scale-1)*t+.065*Math.sin(t*Math.PI))+")",
+          opacity:Math.min(1,(1-t)*3)
+        };
+      }),{duration:1750,fill:"forwards"});
+      await new Promise(resolve=>setTimeout(resolve,550));
+    }
+    pendingParkRole=index;
+    sendParkRole();
+    history.replaceState(history.state,"","#collect");
+    byId("collect").scrollIntoView({behavior:"instant"});
+    foragingFrame.focus({preventScroll:true});
+    if(!motion.matches)await new Promise(resolve=>setTimeout(resolve,1320));
+  }finally{
+    overlay.remove();
+    walkingIntoPark=false;
+  }
 }
 roleScene.querySelector('a[href="#collect"]').addEventListener("click", event => {
   event.preventDefault();
