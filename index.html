@@ -342,9 +342,9 @@ body.opening-gate{overflow:hidden}
 .water-progress{position:fixed;z-index:120;bottom:max(3px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex}
 .water-progress button{display:grid;place-items:center;width:clamp(30px,5vw,38px);height:44px;min-height:0;padding:0;border:0;background:transparent;box-shadow:none;cursor:pointer;translate:none}
 .water-progress button:is(:hover,:active,:focus-visible){background:transparent;box-shadow:none;translate:none}
-.water-progress svg{width:10px;height:15px;fill:#233a3c66;stroke:#fffdf0;stroke-width:1.5;filter:drop-shadow(0 1px 2px #10232499);transition:transform .3s,fill .35s}
-.water-progress button:is(:hover,:focus-visible) svg{transform:translateY(-3px);fill:#b4e5ff}
-.water-progress button.active svg{fill:#48b9f8;stroke:#cbf1ff;transform:scale(1.28)}
+.water-progress svg{width:7px;height:11px;fill:url(#navigation-water);stroke:#e9f1dd50;stroke-width:.8;filter:drop-shadow(0 1px 1px #10251f66);opacity:.72;transition:opacity .25s,transform .25s}
+.water-progress button:is(:hover,:focus-visible) svg{opacity:1;transform:translateY(-1px)}
+.water-progress button.active svg{fill:url(#navigation-water-current);stroke:#d7eee38c;opacity:1}
 @media(prefers-reduced-motion:reduce){.water-progress svg{transition:none}}
 @media(max-width:600px){.scene .toolbar :is(button,.action),.scene .cast-controls button{font-size:12px}#park .cast-toolbar .primary{font-size:17px}}
 </style><script>
@@ -355,6 +355,22 @@ window.addEventListener("pageshow",()=>{
 },{once:true});
 </script><style>@media (prefers-reduced-motion:no-preference) and (any-pointer:fine){#story .backdrop,#story .gallery-wash{transform:scale(1.16)}}</style></head>
 <body class="park-locked">
+<svg aria-hidden="true" width="0" height="0" style="position:absolute;pointer-events:none">
+  <defs>
+    <radialGradient id="navigation-water" cx="34%" cy="32%" r="75%">
+      <stop stop-color="#f6f9e8" stop-opacity=".83"/>
+      <stop offset=".28" stop-color="#d0ddd0" stop-opacity=".34"/>
+      <stop offset=".72" stop-color="#678378" stop-opacity=".19"/>
+      <stop offset="1" stop-color="#233b35" stop-opacity=".63"/>
+    </radialGradient>
+    <radialGradient id="navigation-water-current" cx="34%" cy="32%" r="75%">
+      <stop stop-color="#f2faf2" stop-opacity=".91"/>
+      <stop offset=".30" stop-color="#a0c8c5" stop-opacity=".65"/>
+      <stop offset=".73" stop-color="#639696" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#385858" stop-opacity=".73"/>
+    </radialGradient>
+  </defs>
+</svg>
 <nav class="water-progress" aria-label="页面导航"><button type="button" aria-label="首屏" title="首屏"><svg aria-hidden="true" viewBox="0 0 20 30"><path d="M10 1C8 5 1 15 1 20a9 9 0 0 0 18 0C19 15 12 5 10 1Z"/></svg></button><button type="button" aria-label="认识地书" title="认识地书"><svg aria-hidden="true" viewBox="0 0 20 30"><path d="M10 1C8 5 1 15 1 20a9 9 0 0 0 18 0C19 15 12 5 10 1Z"/></svg></button><button type="button" aria-label="走进公园" title="走进公园"><svg aria-hidden="true" viewBox="0 0 20 30"><path d="M10 1C8 5 1 15 1 20a9 9 0 0 0 18 0C19 15 12 5 10 1Z"/></svg></button><button type="button" aria-label="寻找材料" title="寻找材料"><svg aria-hidden="true" viewBox="0 0 20 30"><path d="M10 1C8 5 1 15 1 20a9 9 0 0 0 18 0C19 15 12 5 10 1Z"/></svg></button><button type="button" aria-label="组装地书笔" title="组装地书笔"><svg aria-hidden="true" viewBox="0 0 20 30"><path d="M10 1C8 5 1 15 1 20a9 9 0 0 0 18 0C19 15 12 5 10 1Z"/></svg></button><button type="button" aria-label="水写实验" title="水写实验"><svg aria-hidden="true" viewBox="0 0 20 30"><path d="M10 1C8 5 1 15 1 20a9 9 0 0 0 18 0C19 15 12 5 10 1Z"/></svg></button><button type="button" aria-label="水迹档案" title="水迹档案"><svg aria-hidden="true" viewBox="0 0 20 30"><path d="M10 1C8 5 1 15 1 20a9 9 0 0 0 18 0C19 15 12 5 10 1Z"/></svg></button></nav>
 <header><a class="moon" href="#top" aria-label="返回封面"></a><a href="#archive">水迹档案</a></header>
 
