@@ -325,6 +325,24 @@ body.opening-gate{overflow:hidden}
 #park .primary .hand-lettering{gap:.06em;vertical-align:middle}
 #park .primary .hand-lettering svg{height:1.1em}
 #park .primary .hand-lettering path{stroke-width:2}
+
+/* Quiet controls and a small water trail through the experience. */
+.scene .toolbar :is(button,.action), .scene .cast-controls button {
+  min-height:44px; padding: .45rem .7rem; border:0; border-radius:0;
+  background:transparent; box-shadow:none; color:inherit;
+  font-size:13px; font-weight:500; line-height:1.35; letter-spacing:.03em;
+}
+.scene .toolbar :is(button,.action):is(:hover,:focus-visible) { background:transparent; opacity:.8; text-decoration:underline; text-underline-offset:6px; }
+.scene .toolbar :is(.primary,#assemble) { font-size:17px; font-weight:600; border-bottom:1px solid currentColor; }
+#park .cast-toolbar { gap:8px; bottom: clamp(68px, 10vh, 105px); }
+#park .cast-controls { gap:0 .35rem; }
+#park .cast-toolbar .primary { font-size:18px; }
+#park .cast-toolbar .primary::after { margin-left:.65em; }
+.water-progress { position:fixed; z-index:120; bottom:max(16px,env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%); display:flex; gap:13px; align-items:center; pointer-events:none; }
+.water-progress span { width:8px; height:11px; border:1px solid rgba(243,248,237,.75); border-radius:55% 55% 55% 0; transform:rotate(-45deg); background:rgba(25,42,38,.25); transition:background .45s ease, transform .45s ease, border-color .45s ease, box-shadow .45s ease; }
+.water-progress span.active { background:#79c5e7; border-color:#bdeafa; transform:rotate(-45deg) scale(1.3); box-shadow:0 0 10px #8ddcff9c; }
+@media(prefers-reduced-motion:reduce){.water-progress span{transition:none}}
+@media(max-width:600px){.water-progress{bottom:max(10px,env(safe-area-inset-bottom));gap:11px}.scene .toolbar :is(button,.action),.scene .cast-controls button{font-size:12px}#park .cast-toolbar .primary{font-size:17px}}
 </style><script>
 history.scrollRestoration="manual";
 window.addEventListener("pageshow",()=>{
@@ -333,6 +351,7 @@ window.addEventListener("pageshow",()=>{
 },{once:true});
 </script></head>
 <body class="park-locked">
+<nav class="water-progress" aria-label="页面进度"><span aria-label="序章"></span><span aria-label="走进公园"></span><span aria-label="寻找材料"></span><span aria-label="组装地书笔"></span><span aria-label="水写实验"></span><span aria-label="水迹档案"></span></nav>
 <header><a class="moon" href="#top" aria-label="返回封面"></a><a href="#archive">水迹档案</a></header>
 
 <main id="top">
@@ -1586,6 +1605,35 @@ document.querySelectorAll("canvas[data-drawing]").forEach(canvas=>{
    pen.stroke(path);
  }
 });
+</script><script>
+(() => {
+  const names = ['story','park','collect','assembly','lab','archive'];
+  const sections = names.map(id => document.getElementById(id));
+  const drops = [...document.querySelectorAll('.water-progress span')];
+  let queued = false;
+  function updateWaterProgress() {
+    queued = false;
+    const center = innerHeight * .5;
+    let chosen = 0, best = Infinity;
+    sections.forEach((section, index) => {
+      if (!section || !section.getClientRects().length) return;
+      const rect = section.getBoundingClientRect();
+      const distance = center < rect.top ? rect.top-center : center > rect.bottom ? center-rect.bottom : 0;
+      if (distance < best) { best = distance; chosen = index; }
+    });
+    drops.forEach((drop, index) => {
+      drop.classList.toggle('active', index === chosen);
+      if (index === chosen) drop.setAttribute('aria-current', 'step');
+      else drop.removeAttribute('aria-current');
+    });
+  }
+  function schedule() { if (!queued) { queued = true; requestAnimationFrame(updateWaterProgress); } }
+  addEventListener('scroll', schedule, {passive:true});
+  addEventListener('resize', schedule);
+  addEventListener('hashchange', schedule);
+  new MutationObserver(schedule).observe(document.body, {attributes:true,subtree:true,attributeFilter:['hidden','class']});
+  updateWaterProgress();
+})();
 </script></body></html>
 
 
