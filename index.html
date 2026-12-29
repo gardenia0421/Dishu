@@ -349,7 +349,7 @@ window.addEventListener("pageshow",()=>{
   if(location.hash) history.replaceState(history.state,"",location.href.split("#")[0]);
   window.scrollTo({top:0,left:0,behavior:"instant"});
 },{once:true});
-</script></head>
+</script><style>@media (prefers-reduced-motion:no-preference) and (any-pointer:fine){#story .backdrop,#story .gallery-wash{transform:scale(1.065)}}</style></head>
 <body class="park-locked">
 <nav class="water-progress" aria-label="页面进度"><span aria-label="序章"></span><span aria-label="走进公园"></span><span aria-label="寻找材料"></span><span aria-label="组装地书笔"></span><span aria-label="水写实验"></span><span aria-label="水迹档案"></span></nav>
 <header><a class="moon" href="#top" aria-label="返回封面"></a><a href="#archive">水迹档案</a></header>
@@ -1633,6 +1633,62 @@ document.querySelectorAll("canvas[data-drawing]").forEach(canvas=>{
   addEventListener('hashchange', schedule);
   new MutationObserver(schedule).observe(document.body, {attributes:true,subtree:true,attributeFilter:['hidden','class']});
   updateWaterProgress();
+})();
+</script><script>
+(() => {
+  const stage = document.querySelector('#story .sticky');
+  const coverPhoto = stage.querySelector('.backdrop');
+  const galleryPhoto = stage.querySelector('.gallery-wash');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let visible = true;
+  let frame = 0, last = 0;
+  let x = 0, y = 0, targetX = 0, targetY = 0;
+
+  function render(time) {
+    const ease = 1 - Math.exp(-(last ? time - last : 16) / 175);
+    last = time;
+    x += (targetX - x) * ease;
+    y += (targetY - y) * ease;
+    const settled = Math.hypot(targetX - x, targetY - y) < .001;
+    if (settled) {
+      x = targetX;
+      y = targetY;
+    }
+    const camera = Math.max(innerWidth, innerHeight) * 1.45;
+    function look(photo, depth) {
+      photo.style.transform = 'perspective(' + camera + 'px) translate3d(' +
+        (-x * depth * 1.35) + 'vw,' + (-y * depth * 1.1) + 'vh,0) rotateY(' +
+        (x * depth * 2.1) + 'deg) rotateX(' + (-y * depth * 1.6) + 'deg) scale(1.065)';
+    }
+    look(coverPhoto, 1);
+    look(galleryPhoto, .78);
+    frame = settled ? 0 : requestAnimationFrame(render);
+    if (settled) last = 0;
+  }
+  function aim(horizontal, vertical) {
+    targetX = horizontal;
+    targetY = vertical;
+    if (!frame) frame = requestAnimationFrame(render);
+  }
+  function reset() {
+    cancelAnimationFrame(frame);
+    frame = last = x = y = targetX = targetY = 0;
+    coverPhoto.style.transform = galleryPhoto.style.transform = '';
+  }
+  window.addEventListener('pointermove', event => {
+    if (!visible || reduced.matches || event.pointerType !== 'mouse') return;
+    aim(2 * event.clientX / innerWidth - 1, 2 * event.clientY / innerHeight - 1);
+  }, {passive:true});
+  function center() {
+    if (visible && !reduced.matches) aim(0, 0);
+  }
+  document.documentElement.addEventListener('pointerleave', center);
+  window.addEventListener('blur', center);
+  reduced.addEventListener('change', reset);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    if (!visible) reset();
+  }).observe(stage);
 })();
 </script></body></html>
 
