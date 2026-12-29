@@ -1314,6 +1314,7 @@ window.addEventListener('message', event => {
 });
 async function enterForaging(index) {
   if (index < 0 || walkingIntoPark) return;
+  changeWriter(index);
   walkingIntoPark = true;
   const actor = actors[index].portrait;
   const rect = actor.getBoundingClientRect();
@@ -1690,6 +1691,6 @@ document.querySelectorAll("canvas[data-drawing]").forEach(canvas=>{
     if (!visible) reset();
   }).observe(stage);
 })();
-</script><script>globalThis.parkModels=["./park/actors/01.glb","./park/actors/02.glb","./park/actors/03.glb","./park/actors/04.glb","./park/actors/05.glb","./park/actors/06.glb","./park/actors/07.glb"]</script><script src="./park/workshop.js?v=encounters1"></script></body></html>
+</script><script>globalThis.parkModels=["./park/actors/01.glb","./park/actors/02.glb","./park/actors/03.glb","./park/actors/04.glb","./park/actors/05.glb","./park/actors/06.glb","./park/actors/07.glb"]</script><script src="./park/workshop.js?v=remember9"></script></body></html>
 
 
