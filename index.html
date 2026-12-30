@@ -798,7 +798,204 @@ body.dusk-loop{overflow:hidden}
  #assembly #bench-turn:not([hidden]){display:block;font-size:11px;margin:0}
  #assembly .bench-bottom{gap:1px;bottom:32px}
 }
-</style></head>
+</style><style>#first-light{position:absolute;inset:0;pointer-events:none;overflow:hidden;opacity:0;background:linear-gradient(90deg,#162a1da8,transparent 73%)}
+#first-light div{position:absolute;inset:-15%;background:radial-gradient(circle at 69% 34%,#fffde9 0%,#ffe4a5ad 3%,transparent 22%),conic-gradient(from 182deg at 69% 34%,transparent,#ffd99236 15deg,transparent 19deg,#ffe2a951 30deg,transparent 37deg,#fee3a632 46deg,transparent 57deg);filter:blur(7px);mix-blend-mode:screen}
+#first-light article{position:absolute;left:10%;top:36%;text-shadow:0 2px 12px #1a3020;color:#fffbe6}
+#first-light small{letter-spacing:.32em}
+#first-light h2{font-size:clamp(38px,5vw,78px);margin:18px 0;color:inherit}
+#first-light p{line-height:2;letter-spacing:.1em;font-size:clamp(14px,1.2vw,19px)}
+#lab #dry-rate{font-size:13px;letter-spacing:.07em;color:#fff9d9;padding:0 9px;min-width:76px;font-variant-numeric:tabular-nums}
+#lab #see-now{display:none}
+#lab[data-moment=see] #visitor-line{bottom:8%}
+
+:root{--opening:max(345svh,1780px)}
+#first-light svg.birds{position:absolute;left:57%;top:31%;width:min(31vw,310px);fill:none;stroke:#223626;stroke-width:1.9;stroke-linecap:round;opacity:.78}
+#first-light .birds path{transform-origin:center;transform-box:fill-box;animation:wingbeat 1.5s ease-in-out infinite alternate}
+#first-light .birds path:nth-child(2){animation-delay:-1s}
+@keyframes wingbeat{to{transform:scaleY(.28)}}
+@media(prefers-reduced-motion:reduce){#first-light .birds path{animation:none}}
+
+body:not([data-route]) main>.scene,body[data-route=hunt] main>.scene:not(#collect){display:none!important}
+#park .cast-toolbar a.primary,#park .cast-toolbar a.primary:hover{border:0!important;text-decoration:none!important;background-image:none!important;box-shadow:none!important}
+#park .cast-toolbar a.primary:before{display:none}
+#lab #finish-trip{background:#fbf3d4;color:#243e30;font-size:16px;min-height:46px;padding:0 22px;border-radius:30px;text-shadow:none;box-shadow:0 4px 19px #1329174a}
+#lab #start-again{border:0;background:none;font-size:13px;padding:0;opacity:.86}
+#lab [data-panel=end]{gap:12px}
+@media(max-width:520px){#lab #finish-trip{order:-1;margin:0 22%;min-width:158px}#lab [data-panel=end]{gap:4px 19px}}
+@media(prefers-reduced-motion:no-preference){
+html[data-passage=bench]::view-transition-old(root){animation:departStone .95s ease both}
+html[data-passage=bench]::view-transition-new(root){animation:arriveStone 1.15s ease both}
+@keyframes departStone{to{transform:scale(1.18) translateY(-6%);filter:blur(8px);opacity:0}}
+@keyframes arriveStone{from{transform:scale(1.16) translateY(6%);filter:blur(7px);opacity:0}}
+}
+
+#threshold #park{box-sizing:border-box;height:100svh;min-height:0;padding-block:0}
+#lab #finish-trip:hover{background:#fffadf;color:#193522}
+#lab .moment[data-panel=end]{flex-wrap:wrap}
+@media(max-width:520px){#lab #finish-trip{margin:0 18%}}
+
+#assembly #lab-link,#lab #finish-trip,#archive #archive-return,#lab #finish-trip:hover{
+ display:inline-flex;align-items:center;justify-content:center;gap:10px;font-size:23px;color:#fffbe6;
+ min-height:48px;background:none;border:none;box-shadow:none;padding:4px 12px;text-decoration:none;
+ text-shadow:0 1px 6px #18291e;filter:drop-shadow(0 1px 2px #18291e) drop-shadow(0 1px 9px #18291eb3)}
+#assembly #lab-link[hidden]{display:none}
+.ink-go .hand-lettering path{stroke-width:2}
+.ink-go .hand-lettering svg{transform:translateY(calc(var(--lift)*.5)) rotate(var(--turn))}
+.ink-go>span:nth-child(2){order:2;font-size:18px}
+@media(prefers-reduced-motion:no-preference){.ink-go>span:nth-child(2){animation:inkInvite 1.9s ease-in-out infinite}@keyframes inkInvite{50%{translate:5px 0}}}
+
+body.dusk-loop[data-finished] .water-progress{visibility:visible;opacity:1}
+
+#lab #dry-time{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);white-space:nowrap;color:#fffbe6;font-size:12px;font-weight:400;letter-spacing:.07em;font-variant-numeric:tabular-nums;text-shadow:0 1px 5px #192e22,0 1px 10px #192e22ab;pointer-events:none}
+</style><style>#last-stroke{position:absolute;inset:0;pointer-events:none;z-index:2;background:linear-gradient(100deg,#172818a6,transparent 46%),linear-gradient(transparent 76%,#192e23a8);text-shadow:0 2px 9px #16291d;color:#fffbe6;opacity:0}
+#last-stroke>div{position:absolute;left:7%;top:31%}
+#last-stroke small{letter-spacing:.32em}
+#last-stroke h2,#lab .wish-title h2{font-size:clamp(32px,4vw,59px);color:inherit;margin:14px 0}
+#last-stroke p,#dedicate p{line-height:2;font-size:clamp(13px,1.1vw,17px);letter-spacing:.05em}
+#sweep{position:absolute;transform:translate(-50%,-50%);touch-action:none;cursor:crosshair;overflow:visible;color:#fffce6;filter:drop-shadow(0 1px 2px #253423);transition:opacity .45s}
+#last-stroke:not([inert]) #sweep{pointer-events:auto}
+#sweep circle{fill:currentColor}
+#stroke-help,#wish-line,#choice-note{position:absolute;bottom:12%;width:100%;text-align:center;pointer-events:none}
+#lab #dedicate{position:absolute;inset:0;z-index:4;color:#fffce7;background:linear-gradient(#12281ec9,#25332164 47%,#1a2b2238 75%,#14291c96);pointer-events:none;text-align:center;text-shadow:0 1px 8px #12241a;transition:opacity .75s}
+#lab #dedicate[hidden],#lab #finder[hidden]{display:none}
+#lab.choosing :is(.sky-controls,.ink-foot,.ink-heading){opacity:0;pointer-events:none;visibility:hidden}
+.wish-title{position:absolute;top:10%;width:100%}
+#leaves{position:absolute;top:34%;display:flex;width:min(89%,900px);left:50%;transform:translateX(-50%);justify-content:space-between}
+#lab #leaves button{position:relative;display:flex;flex-direction:column;pointer-events:auto;cursor:grab;touch-action:none;user-select:none;font-size:14px;padding:0;width:18%;gap:10px;transition:opacity .5s}
+#leaves svg{width:100%;height:clamp(64px,14vh,145px);filter:drop-shadow(4px 8px 6px #13221452)}
+#leaves button:nth-child(even){top:4vh}
+#leaves button:hover svg{translate:0 -6px}
+#rest-leaf{position:absolute;left:50%;top:74%;transform:translate(-50%,-50%);width:min(46vw,218px);height:86px;border:1px dashed #fffbe6b0;border-radius:50%;display:grid;place-items:center;font-size:13px;letter-spacing:.2em}
+#rest-leaf.near{background:#fffbe636;border-style:solid}
+#wish-line,#choice-note{font-size:14px;z-index:3;color:#fffce4;text-shadow:0 1px 6px #132514,0 1px 10px #132514;bottom:20%;padding:0 6%;line-height:1.8}
+#lab:not([data-moment=write]) #wish-line{display:none}
+#lab .moment[data-panel=watch]{gap:clamp(7px,2vw,30px);bottom:8%;inset-inline:0}
+#lab .moment[data-panel=watch] button{font-size:14px;padding-inline:6px;letter-spacing:.06em}
+#lab #frame-shot{touch-action:none;cursor:grab}
+#lab #finder{position:absolute;pointer-events:none;z-index:5;border:1px solid #fffce980;box-shadow:0 0 0 160vmax #15282283;background:linear-gradient(90deg,transparent 33%,#fff4 33.2%,transparent 33.5%,transparent 66%,#fff4 66.2%,transparent 66.5%),linear-gradient(transparent 33%,#fff4 33.2%,transparent 33.5%,transparent 66%,#fff4 66.2%,transparent 66.5%)}
+#finder:before,#finder:after{position:absolute;width:20px;height:20px;content:'';border:2px solid #fffbe6}
+#finder:before{top:-2px;left:-2px;border-right:none;border-bottom:none}
+#finder:after{bottom:-2px;right:-2px;border-left:none;border-top:none}
+#lab.resting .moment[data-panel=watch]{opacity:0;visibility:hidden}
+#lab.resting #writing{cursor:default}
+#lab #choice-note{bottom:16%}
+#lab #choice-note:empty{display:none}
+#lab.framing #choice-note{z-index:6;bottom:8%}
+#lab [data-panel=watch] #dry-rate{font-size:12px}
+#lab #dedicate.fading,#lab #dedicate.fading button{pointer-events:none;opacity:0}
+#morning .park-point{position:absolute;padding:0;width:38px;height:38px;transform:translate(-50%,-50%);display:grid;place-items:center;touch-action:none}
+.park-point:before{content:'';width:9px;height:9px;border-radius:100%;background:#fffadd;box-shadow:0 0 0 5px #fffad349,0 0 11px #594018}
+.park-point.seen:before{background:#a9d9cf}
+#park-points{position:absolute;inset:0;pointer-events:none}
+#morning #park-points[hidden]{display:none}
+#morning .park-point:hover:after,#morning .park-point:focus-visible:after{content:attr(aria-label);position:absolute;bottom:100%;white-space:nowrap;color:#fffbe4;text-shadow:0 1px 5px #172318}
+#grove-action input{width:min(29vw,160px);accent-color:#f7efce}
+@media(max-aspect-ratio:4/5){
+ #last-stroke{background:linear-gradient(#19291fc2,transparent 40%,transparent 68%,#19291fbc)}
+ #last-stroke>div{top:8%}
+ #last-stroke h2{margin:7px 0}
+ #stroke-help{bottom:10%}
+ .wish-title{top:7%}
+ #lab .wish-title h2{font-size:8vw}
+ #leaves{top:26%;flex-wrap:wrap;justify-content:center;gap:2vh 0}
+ #lab #leaves button{width:32%;top:0;font-size:12px;gap:0}
+ #leaves svg{height:10vh}
+ #rest-leaf{top:76%;height:66px}
+ #lab .moment[data-panel=watch] button{font-size:12px}
+}
+@media(max-height:540px){.wish-title{top:1%}#lab .wish-title h2{margin:4px auto;font-size:25px}#rest-leaf{height:48px;top:78%}#lab #choice-note{bottom:22%}}
+
+:root{--opening:max(490svh,2200px)}
+
+#lab #choice-note{bottom:calc(8% + 78px);font-size:13px}
+#lab #top-up{order:-1}
+#lab.framing #choice-note{bottom:6%}
+#lab #dry-time{bottom:calc(100% + 4px)}
+#lab.resting #choice-note{bottom:10%}
+#lab #frame-shot,#lab #leaves button{user-select:none;-webkit-touch-callout:none}
+#lab #leaves button svg{pointer-events:none}
+#lab #dedicate #leaves button:focus-visible{outline:1px solid #fffbe6}
+#stroke-help{padding:0 5%;line-height:1.75}
+#park-points{z-index:8}
+#intro:not(.inspecting) #grove-copy{width:min(40%,18em)}
+@media(max-aspect-ratio:4/5){#intro:not(.inspecting) #grove-copy{width:88%}}
+@media(max-height:530px){#lab .moment[data-panel=watch]{bottom:35px}#lab #choice-note{bottom:103px}}
+
+#lab .moment[data-panel=watch] #dry-rate{order:3}
+#lab .moment[data-panel=watch] #release-ink{order:2}
+#lab .moment[data-panel=watch] #frame-shot{order:1}
+#morning #grove-action input{appearance:none;background:linear-gradient(#fffad884,#fffad884) center/100% 1px no-repeat;height:32px;cursor:ew-resize}
+#grove-action input::-webkit-slider-thumb{appearance:none;width:13px;height:13px;background:#f6f2d8;border-radius:50%;box-shadow:0 0 0 5px #fff3}
+@media(prefers-reduced-motion:no-preference){
+#sweep circle,.park-point:before{animation:softHint 2.5s ease-in-out infinite alternate}
+@keyframes softHint{to{opacity:.48}}
+#leaves button:not(:active) svg{animation:driftLeaf 4s ease-in-out infinite alternate}
+#leaves button:nth-child(even) svg{animation-delay:-3s}
+@keyframes driftLeaf{to{transform:translateY(6px) rotate(-4deg)}}
+}
+
+#morning:has(.inspecting) #dew-view{touch-action:none;cursor:grab}
+#morning #park-points .park-point{width:auto;min-width:50px;height:40px;font-size:14px;letter-spacing:.1em;pointer-events:auto;color:#fff9da;text-shadow:0 1px 3px #112519,0 0 6px #14291b,0 0 8px #15281f;background:radial-gradient(ellipse,#142b2199,transparent 72%);padding:0 9px;white-space:nowrap}
+#morning .park-point:before,#morning .park-point:after{display:none}
+#morning #park-points .park-point:hover{color:#fff;scale:1.06}
+#morning #last-stroke h2{font-size:clamp(26px,3.2vw,48px)}
+#last-stroke>div{left:5%}
+#lab #save,#lab #top-up{display:none!important}
+#lab .moment[data-panel=end]{gap:clamp(20px,5vw,69px);align-items:center;justify-content:center;flex-wrap:nowrap}
+#lab .moment[data-panel=end] :is(#finish-trip,#start-again,#keep-image){display:flex;flex-direction:column;align-items:center;gap:6px;margin:0;min-width:64px;order:0;padding:6px 0;font-size:23px;opacity:1;letter-spacing:.06em}
+#lab .moment[data-panel=end] #start-again{order:-1}
+#lab .moment[data-panel=end] small{font:12px var(--sans);letter-spacing:.12em;opacity:.84}
+#lab .moment[data-panel=end] .hand-lettering{font-size:24px}
+#lab .moment[data-panel=end] button:hover small{opacity:1}
+#lab #leaves svg{height:clamp(80px,17vh,172px)}
+#lab .moment[data-panel=end] button .hand-lettering{order:-1;filter:drop-shadow(0 1px 3px #15281e)}
+#intro.inspecting .grove-orbit{visibility:hidden}
+#last-stroke:not([inert]) #sweep{clip-path:inset(17% 22% 13% 50%)}
+#morning #park-points .park-point{height:34px}
+#morning #park-points .park-point:nth-child(-n+2):before,#morning #park-points .park-point:nth-child(n+3):before{content:"";display:block;position:absolute;top:-3px;height:9px;width:1px;background:#fff9da;box-shadow:0 0 3px #273722;animation:none}
+#morning #park-points .park-point:nth-child(n+3):before{top:auto;bottom:-4px}
+html.stage-pinned{overflow-y:hidden!important;overscroll-behavior:none}
+html.stage-pinned body{overscroll-behavior:none}
+html.stage-pinned :is(#collect,#assembly,#lab){height:100dvh!important;min-height:0!important;touch-action:none}
+#morning #park-points button.park-point{min-width:0;width:38px;height:38px;padding:0;background:transparent;transition:none}
+#morning #park-points button.park-point:nth-child(n):before{top:15px;bottom:auto;left:15px;display:block;width:7px;height:7px;border-radius:50%;background:#fff8d8;box-shadow:0 0 0 4px #fffbe32b,0 1px 4px #2a3429;transition:transform .3s}
+#morning #park-points button.park-point span{position:absolute;bottom:29px;font-size:14px;opacity:0;translate:0 5px;transition:.3s;pointer-events:none}
+#morning #park-points button.park-point:is(:hover,:focus-visible) span{opacity:1;translate:0 0}
+#morning #park-points button.park-point:is(:hover,:focus-visible):before{transform:scale(1.4)}
+#lab #leaves button{cursor:pointer;align-items:center;justify-content:center;gap:0;letter-spacing:.1em}
+#lab #leaves button svg{height:clamp(66px,11vh,116px);width:88%;filter:sepia(.16) saturate(.72) drop-shadow(1px 5px 4px #19271042);transition:translate .55s,filter .55s}
+#lab #leaves button:hover svg{translate:0 -9px;filter:drop-shadow(0 6px 5px #251f134f)}
+#lab #leaves button:nth-child(1),#lab #leaves button:nth-child(5){top:10vh}
+#lab #leaves button:nth-child(3){top:-2vh}
+#lab #leaves{width:min(81%,830px);top:36%}
+#lab #dedicate{background:linear-gradient(#12261bb8,transparent 78%,#13271944)}
+#lab.choosing #writing{transform:scale(1.07) translateY(2%)}
+@media(max-aspect-ratio:4/5){#lab #leaves{top:28%;width:96%;gap:5vh 0}#lab #leaves button:nth-child(n){top:0}#lab #leaves button:nth-child(2){top:-4vh}}
+#lab.framing .moment[data-panel=end]{visibility:hidden;pointer-events:none}
+#lab.framing #finder{pointer-events:auto;cursor:move;touch-action:none;z-index:7;outline:none}
+#lab.framing #choice-note{top:5%;bottom:auto;z-index:8}
+#frame-tools:not([hidden]){display:flex;gap:36px;justify-content:center;position:absolute;bottom:7%;width:100%;z-index:9}
+#lab #frame-tools button{background:none;border:none;color:#fff9df;letter-spacing:.1em;padding:12px;text-shadow:0 1px 6px #172d20}
+@media(prefers-reduced-motion:reduce){#lab.choosing #writing{transform:none}}
+#lab .sky-controls{width:clamp(194px,17vw,224px);gap:9px;align-content:start}
+#lab .sky-controls .light-switch,#lab .sky-controls .field-kit{box-sizing:border-box;width:100%;margin:0;padding:4px;border:1px solid #f9f6dc40;background:#19372cc2;backdrop-filter:blur(10px);box-shadow:0 2px 12px #15271e12}
+#lab .light-switch button{flex:1;justify-content:center;padding:0 5px;min-height:31px}
+#lab .sky-controls .field-kit{border-radius:17px}
+#lab #grounds button{font-size:12px;min-height:44px;gap:5px}
+#lab .sky-controls .wind-switch{margin:0;display:grid;grid-template-columns:repeat(3,1fr);padding:0 4px;box-sizing:border-box}
+#lab .wind-switch button{font-size:13px;min-height:33px;padding:0;text-shadow:0 1px 5px #102818,0 0 9px #192e18}
+#lab .wind-switch button:after{left:28%;right:28%;bottom:0}
+#lab #ink-settings summary{margin-top:0}
+#dew-return #afterword,#dew-return #echo-line{white-space:pre-line;text-wrap:pretty}
+#morning #dew-return #echo-line{margin:1.15em 0 0;color:#fff9da;line-height:1.8;font-size:clamp(14px,1.27vw,20px)}
+@media(max-width:620px),(max-height:520px){
+ #lab .sky-controls{width:min(47vw,186px);gap:6px}
+ #lab .sky-controls .light-switch,#lab .sky-controls .field-kit{padding:3px}
+ #lab #grounds button{font-size:11px;padding:0 1px;min-height:39px;gap:3px}
+ #lab .wind-switch button,#lab .light-switch button{min-height:28px;font-size:12px}
+ #morning #dew-return #echo-line{margin:.6em 0;font-size:14px;line-height:1.65}
+}
+@media(max-height:480px){#morning #dew-return{top:48%}#morning #dew-return #echo-line{font-size:12px;margin:.5em 0}#morning #dew-return p:not(.english-note){line-height:1.45}}</style></head>
 <body class="park-locked">
 <svg aria-hidden="true" width="0" height="0" style="position:absolute;pointer-events:none">
   <defs>
@@ -825,24 +1022,28 @@ body.dusk-loop{overflow:hidden}
     <div class="backdrop dew-grove"></div>
     <div class="dew-light"></div>
     <div class="gallery-wash" id="leaf-canopy" aria-hidden="true"></div>
-    <canvas id="sparks" aria-hidden="true"></canvas>
+    <div id="first-light" aria-hidden="true"><div></div><svg class="birds" viewBox="0 0 240 100"><path d="M21 30q10 0 14 7q5-10 13-11"/><path d="M74 56q8-1 12 5q4-8 11-8"/><path d="M115 28q6 0 9 4q4-6 9-6"/></svg><article><small>06 : 00</small><h2 data-hand><span class="title-label">公园醒了</span></h2><p>树影还很长。<br>第一笔水，已经落在石板上。</p></article></div><canvas id="sparks" aria-hidden="true"></canvas>
     <canvas id="dew-view" aria-hidden="true"></canvas>
 
     <div class="dew-dust" aria-hidden="true"></div>
     <div class="cover" id="cover"><span class="english-note" lang="en">Writing with water</span><h1 id="title" aria-label="留字几时？"><svg class="liquid" aria-hidden="true" viewBox="0 0 900 300"><defs><filter id="goo"><feGaussianBlur stdDeviation="8"></feGaussianBlur><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 24 -10"></feColorMatrix></filter><filter id="ripple"><feTurbulence result="water-noise" baseFrequency=".013 .035" numOctaves="2" seed="4"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="water-noise" scale="7"></feDisplacementMap></filter></defs><g fill="#e8e6d5" filter="url(#goo)"><text filter="url(#ripple)" font-size="124" font-weight="900" text-anchor="middle" x="450" y="180">留字几时？</text><g id="liquid-drops"></g><circle cx="-300" cy="-300" id="cursorDrop" r="32"></circle></g></svg></h1><p>一笔清水落在石板上。<br>你能在它干透前读完吗？<small><button id="dew-fall">向下滚动，看看这一笔 <i></i></button></small></p></div>
-    <div id="intro" inert>
+    <div id="last-stroke" inert>
+ <div><small>06 : 03</small><h2 data-hand><span class="title-label">还有一笔</span></h2><p>写字的人刚刚走开。<br>石板上的「地书」，还缺一竖。</p></div>
+ <svg viewBox="0 0 100 100" id="sweep" role="button" aria-label="向下补完书字的一竖" tabindex="0"><path d="M62.8 29 Q64 47 65.3 75.5" fill="none" stroke="currentColor" stroke-width=".6" stroke-dasharray="1 2"/><circle cx="62.8" cy="29" r="1.45"/></svg>
+ <p id="stroke-help">沿着虚线向下拖动，补完这一笔</p>
+</div><div id="intro" inert><div id="park-points" hidden></div>
       <div id="grove-copy">
         <p class="english-note" lang="en">Writing on stone</p>
         <h2 data-hand><span class="title-label">认识地书</span></h2>
-        <p id="grove-note" aria-live="polite">长笔蘸清水，在石板上写字。<br>转一转公园，点开照片看看。</p>
+        <p id="grove-note" aria-live="polite">长笔蘸清水，在石板上写字。<br>转动公园，探一探四件小事。</p>
         <div id="grove-action"></div>
         <button id="grove-back" hidden>← 回到全景</button>
       </div>
       <div id="grove-handles" aria-label="公园里的地书故事">
         <button data-place="0" data-hand><span class="title-label">以水为墨</span></button>
         <button data-place="1" data-hand><span class="title-label">石板水迹</span></button>
-        <button data-place="2" data-hand><span class="title-label">看字的人</span></button>
-        <button data-place="3" data-hand><span class="title-label">以地为纸</span></button>
+        <button data-place="2" data-hand><span class="title-label">跟着写</span></button>
+        <button data-place="3" data-hand><span class="title-label">地书笔</span></button>
       </div>
       <div id="grove-bar">
         <div class="grove-orbit"><button aria-label="向左旋转" id="grove-left">‹</button><span>左右拖动环看</span><button aria-label="向右旋转" id="grove-right">›</button></div>
@@ -851,11 +1052,11 @@ body.dusk-loop{overflow:hidden}
     </div>
     <div id="dew-evening" hidden>
       <div id="dew-return">
-        <p class="english-note" lang="en">At dusk</p>
+        <p class="english-note" lang="en">A second glance</p>
         <h2 data-hand><span class="title-label">字留在何处？</span></h2>
         <p id="dew-recap"></p>
-        <p id="afterword">明早，石板又是一张白纸。</p>
-        <button id="dew-again">回到清晨 →</button><button id="dew-records">水迹档案</button>
+        <p id="afterword"></p><p id="echo-line"></p>
+        <button id="dew-again">回到开头 →</button><button id="dew-records">水迹档案</button>
       </div>
     </div>
   </div>
@@ -866,7 +1067,7 @@ body.dusk-loop{overflow:hidden}
 <div class="toolbar cast-toolbar"><a href="#collect" class="action primary" data-hand><span class="title-label">去找材料</span></a><div class="cast-controls"><button id="previous-role" type="button" aria-label="上一个角色">‹</button><button id="next-role" type="button" aria-label="下一个角色">›</button><button id="overview" type="button">看看其他角色</button><button id="cast-auto" type="button" aria-pressed="true">暂停轮播</button></div><span id="role-status" role="status" style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden"></span></div>
 <div class="park-hud"><span class="park-progress" aria-live="polite">材料袋 0 / 3</span><a class="action primary park-assemble" href="#assembly" hidden>去组装 →</a></div></section>
 </div>
-<section class="scene collect ojo-collect" id="collect"><iframe class="ojo-foraging-frame" id="ojo-foraging" title="在公园寻找地书笔材料" src="./park/foraging.html?v=hands1"></iframe><div class="legacy-foraging" hidden>
+<section class="scene collect ojo-collect" id="collect"><iframe class="ojo-foraging-frame" id="ojo-foraging" title="在公园寻找地书笔材料" src="./park/foraging.html?v=quietstone1"></iframe><div class="legacy-foraging" hidden>
 <div class="stage-head"><p class="english-note" lang="en">Look around</p><h2 data-hand><span class="title-label">拾起一支笔</span></h2><p>拨开叶子、压一压海绵，再从线团里抽出一段棉线。</p></div>
 <div class="hunt"><button id="fallen-leaf" type="button">拨开落叶</button><button class="item" hidden aria-pressed="false"><canvas class="material-art" data-drawing="branch" aria-hidden="true"></canvas>拖出树枝</button><button class="item" aria-pressed="false"><canvas class="material-art" data-drawing="sponge" aria-hidden="true"></canvas>压一压海绵</button><button class="item" aria-pressed="false"><canvas class="material-art" data-drawing="thread" aria-hidden="true"></canvas>抽出棉线</button></div>
 <div class="toolbar"><span id="count" aria-live="polite">已收集 0 / 3</span><a id="go-assembly" class="action" href="#assembly" hidden>去组装</a></div>
@@ -884,13 +1085,13 @@ body.dusk-loop{overflow:hidden}
     <div id="hand-meter" hidden><i></i></div><div id="bench-tools" hidden>
       <div id="bench-tray" aria-label="已收集的材料，可左右滑动切换"></div>
       <button type="button" id="bench-action" hidden></button>
-      <a href="#lab" id="lab-link" hidden>开始写字 →</a>
+      <a href="#lab" id="lab-link" hidden data-hand class="ink-go"><span class="title-label">开始写字</span><span aria-hidden="true">→</span></a>
     </div>
     <div class="bench-links"><a href="#collect">← 回去拾取</a><button type="button" id="bench-retry" hidden>重新组装</button></div>
   </div>
 </section>
 <section class="scene lab" id="lab" aria-labelledby="writing-title">
-  <canvas id="writing" aria-label="地书书写区，按住拖动写字，松开提笔"></canvas>
+  <div id="finder" hidden tabindex="0" role="group" aria-label="拖动相框调整取景，回车保存"><i></i></div><div id="frame-tools" hidden><button id="frame-cancel">取消</button><button id="frame-save">存入档案 ↗</button></div><div id="choice-note" role="status"></div><canvas id="writing" aria-label="地书书写区，按住拖动写字，松开提笔"></canvas>
   <div class="ink-heading">
     <p class="english-note" lang="en">Write with water</p>
     <h2 data-hand id="writing-title"><span class="title-label">写一个水字</span></h2>
@@ -905,11 +1106,6 @@ body.dusk-loop{overflow:hidden}
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/><path d="M17 3v5m-2.5-2.5h5"/></svg>夜晚
       </button>
     </div>
-    <div class="wind-switch" role="group" aria-label="天气">
-      <button type="button" data-control="weather" data-value="晴朗" aria-pressed="true">晴朗</button>
-      <button type="button" data-control="weather" data-value="阴天" aria-pressed="false">阴天</button>
-      <button type="button" data-control="weather" data-value="有风" aria-pressed="false">有风</button>
-    </div>
     <div class="field-kit">
   <input id="surface" type="hidden" value="石板路">
   <div id="grounds" role="group" aria-label="地面">
@@ -918,7 +1114,12 @@ body.dusk-loop{overflow:hidden}
     <button aria-pressed="false"><i></i>多孔砖面</button>
   </div>
   <input id="amount" type="hidden" value="60%">
-</div><details id="ink-settings">
+</div><div class="wind-switch" role="group" aria-label="天气">
+      <button type="button" data-control="weather" data-value="晴朗" aria-pressed="true">晴朗</button>
+      <button type="button" data-control="weather" data-value="阴天" aria-pressed="false">阴天</button>
+      <button type="button" data-control="weather" data-value="有风" aria-pressed="false">有风</button>
+    </div>
+    <details id="ink-settings">
       <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h3m5 0h12M2 17h12m5 0h3"/><circle cx="7.5" cy="7" r="2.5"/><circle cx="16.5" cy="17" r="2.5"/></svg>笔法</summary>
       <div class="ink-options">
         <label>落笔<select id="pressure"><option>轻</option><option selected>重</option></select></label>
@@ -948,7 +1149,7 @@ body.dusk-loop{overflow:hidden}
   <p id="ink-prompt" role="status">放下笔，<span style="display:inline-block">看看谁在身后。</span></p>
   <p id="story-clue" class="moment" data-panel="watch still" role="status" inert></p>
   <div class="moment" data-panel="watch" inert>
-    <button id="see-now">现在回头 ↷</button>
+    <span id="dry-time" role="timer"></span><button id="dry-rate" type="button">倍速 1×</button><button id="see-now" hidden>等水干，再回头 ↷</button>
     <button id="top-up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C9 7 5 11 5 15a7 7 0 0 0 14 0c0-4-4-8-7-13Z M8 15q0 3 3 4"/></svg>再添一笔</button>
   </div>
   <div class="moment" data-panel="still" inert>
@@ -957,13 +1158,13 @@ body.dusk-loop{overflow:hidden}
   </div>
   <p class="moment" id="visitor-line" data-panel="see" role="status" inert></p>
   <div class="moment" data-panel="end" inert>
-    <button id="keep-image">存入档案</button>
-    <button id="start-again">再写一笔</button><button id="finish-trip">走到傍晚 →</button>
+    <button id="keep-image" data-hand><span class="title-label">记录</span><small>存入档案</small></button>
+    <button id="start-again" data-hand><span class="title-label">挽留</span><small>再写一笔</small></button><button id="finish-trip" data-hand class="ink-go"><span class="title-label">放下</span><small>回望公园</small></button>
   </div>
 </section>
 <section class="scene archive" id="archive">
 <p class="english-note" lang="en">Trace archive</p><h2 data-hand><span class="title-label">水迹档案</span></h2><div class="records" id="records"></div>
-<div class="toolbar"><a href="#lab" class="action primary">回去写字</a><button id="archive-return">走到傍晚 →</button></div>
+<div class="toolbar"><a href="#lab" class="action primary">回去写字</a><button id="archive-return" data-hand class="ink-go"><span class="title-label">回望公园</span><span aria-hidden="true">→</span></button></div>
 </section>
 </main><dialog class="gallery-detail" id="gallery-detail" aria-labelledby="detail-title">
   <div class="detail-layout">
@@ -1004,7 +1205,7 @@ document.addEventListener("click",event=>{
 const remembered=[
   '你写的字干了。奶奶在空中比画了几遍，把你的第一笔写回了石板上。',
   '你一收笔，小狗便坐下来等你。它记得，等你拎起水桶，就该一起回家了。',
-  '你写的字慢慢淡了。小女孩凭着记忆试了一笔，又大胆地写了第二遍。',
+  '水迹淡了。小女孩在旁边的石板上，一笔一笔，把你刚才写的字又写了出来。',
   '你教过的那一笔，眼镜姐姐还记得。轻轻落笔，细细一线。再一按，笔锋就铺开了。',
   '你画的半边翅膀快干了。爷爷还记得它的样子，替你添上了另一半。',
   '你提起笔，小猫伸出爪子。最后一点水光消失的地方，多了一枚小小的爪印。',
@@ -1013,9 +1214,8 @@ const remembered=[
   '金发女孩记得你每天都从这儿经过。她把月牙往旁边挪了挪，给你的四枚爪印留了位置。'
 ];
 function identity(name){
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return '你是'+name+'。再点一次角色，去找材料。';
-  const gesture=matchMedia('(pointer:coarse)').matches?'向上滑动':'向下滚动';
-  return '你是'+name+'。'+gesture+'，走进故事。';
+  return '你是'+name+'。点「去找材料」，走进故事。';
+
 }
 
 const roles=["眼镜姐姐","奶奶","爷爷","背带叔叔","小女孩","金发女孩","公文包先生","小狗","小猫"];
@@ -1033,7 +1233,7 @@ const actors=roles.map((name,index)=>{
   portrait.src=stills[index];
   portrait.alt="";
   button.append(portrait);
-  button.onclick=()=>selected===index ? enterForaging(index) : selectActor(index);
+  button.onclick=()=>selectActor(index);
   cast.append(button);
   return {button,portrait};
 });
@@ -1216,7 +1416,7 @@ lab.addEventListener("ink-archive",event=>{
   catch{entry.details+=" · 仅本次可见，请导出 PNG 保存";}
   records=updated;
   renderRecords();
-  window.visitChapter("archive");
+  if(!event.detail.quiet)window.visitChapter("archive");
 });
 (()=>{
 roleScene.addEventListener("park-role",({detail})=>{
@@ -1302,6 +1502,58 @@ for(const [i,spot] of stations.entries()){
   };
 }
 const foragingFrame = byId("ojo-foraging");
+// Executed beside the picker, before the chapter navigation binds its events.
+const completionKey='dishu.finished.v1';
+const materialGroups=[['branch','bamboo'],['sponge','towel'],['string','elastic']];
+let saved=null;
+try{
+  const entry=JSON.parse(localStorage.getItem(completionKey));
+  if(entry && roles[entry.writer] && Array.isArray(entry.bag) && Array.isArray(entry.chosen)
+    && materialGroups.every((list,i)=>list.includes(entry.chosen[i])&&entry.bag.includes(entry.chosen[i])))saved=entry;
+}catch{}
+function saveTrip(){
+ const chosen=(assembly.dataset.materials||'').split(',');
+ if(!materialGroups.every((list,i)=>list.includes(chosen[i])))return;
+ saved={writer:selected>=0?selected:2,bag:[...new Set([...(assembly.dataset.bag||'').split(','),...chosen])],chosen};
+ document.body.dataset.finished='true';
+ try{localStorage.setItem(completionKey,JSON.stringify(saved))}catch{}
+}
+function restoreTrip(){
+ if(!saved)return;
+ foragingFrame.contentWindow.postMessage({type:'restore-bag',...saved},'*');
+}
+if(saved){
+ document.body.dataset.finished='true';
+ assembly.dataset.bag=saved.bag.join(',');
+ assembly.dataset.materials=saved.chosen.join(',');
+ changeWriter(saved.writer);
+ foragingFrame.addEventListener('load',restoreTrip,{once:true});
+ restoreTrip();
+}
+window.addEventListener('message',event=>{
+ if(event.source===foragingFrame.contentWindow&&event.data?.type==='bag-ready')restoreTrip();
+});
+new MutationObserver(()=>{
+ if(lab.dataset.moment==='end')saveTrip();
+}).observe(lab,{attributes:true,attributeFilter:['data-moment']});
+new MutationObserver(()=>{if(saved)saveTrip()}).observe(assembly,{attributes:true,attributeFilter:['data-materials','data-bag']});
+window.freeChapter=index=>{
+ if(!saved)return false;
+ if(!window.visitChapter){
+  window.addEventListener('load',()=>window.freeChapter(index),{once:true});
+  return index>=3;
+ }
+ if(index>=3){
+  document.body.classList.remove('park-locked');
+  document.body.dataset.route=index===3?'hunt':'bench';
+  if(selected<0)selectActor(saved.writer);
+  if(index===4)assembly.dispatchEvent(new Event('materials-ready'));
+  if(index===5&&lab.dataset.moment==='end')byId('start-again').click();
+  window.visitChapter(['collect','assembly','lab','archive'][index-3],false);
+  return true;
+ }
+ return false;
+};
 let walkingIntoPark = false;
 let parkReady = false;
 let sendPending;
@@ -1313,7 +1565,7 @@ window.addEventListener('message', event => {
 async function enterForaging(index) {
   if (index < 0 || walkingIntoPark) return;
   changeWriter(index);
-  walkingIntoPark = true;
+  walkingIntoPark = true;document.body.dataset.walking='yes';document.body.dataset.route='hunt';
   const actor = actors[index].portrait;
   const rect = actor.getBoundingClientRect();
   const height = Math.min(rect.height, rect.width * actor.naturalHeight / actor.naturalWidth) || rect.height;
@@ -1366,17 +1618,13 @@ async function enterForaging(index) {
       await new Promise(resolve => setTimeout(resolve,1250));
     }
   } finally {
-    overlay.remove();
+    delete document.body.dataset.walking;overlay.remove();
     window.removeEventListener('wheel',lock);
     window.removeEventListener('touchmove',lock);
     walkingIntoPark = false;
   }
 }
-roleScene.addEventListener('wheel', event => {
-  if (selected < 0 || event.deltaY <= 0 || motion.matches) return;
-  event.preventDefault();
-  enterForaging(selected);
-}, {passive:false});
+
 roleScene.querySelector('a[href="#collect"]').addEventListener("click", event => {
   event.preventDefault();
   if(selected>=0){enterForaging(selected);return;}
@@ -1399,7 +1647,7 @@ window.addEventListener("message", event => {
   chooseBrush(choices.map(group=>group.find(id=>ids.includes(id))));
   materialButtons.forEach(collectMaterial);
   if (selectionOnly) return;
-  window.visitChapter("assembly");
+  document.body.dataset.route='bench';window.visitChapter('assembly');
 });
 parkCanvas.tabIndex=0;
 parkCanvas.setAttribute("aria-label","公园视角，可用方向键环视");
@@ -1544,6 +1792,39 @@ Object.assign(handStrokes,{
   '？':'M8 10Q9 3 17 4Q25 4 23 11C22 15 15 15 15 21M15 27l.4 1'
 });
 
+Object.assign(handStrokes,{
+醒:'M2 5l13-1M3 12l11-1v18H3zM7 5v10l-3 5M10 5v12l4 1M4 24l9-1M19 4l11-1-1 10-10 1zM20 9l9-1M19 17l-3 6M19 20l12-2M24 15l-1 14M18 25l12-2M15 30l18-2',
+了:'M5 6l23-2-11 10q4 8 0 16l-6-3'
+});
+
+Object.assign(handStrokes,{
+ 开:'M6 6l22-2M2 16l30-2M12 6q1 17-8 24M23 5v25',
+ 始:'M9 2L4 19l10 8M2 12l13-2Q12 24 2 30M23 2l-7 12 14-2M27 7l5 7M17 19l13-1-1 11-12 1z',
+ 回:'M4 5l26-2-1 26-25 1zM11 12l11-1-1 10-10 1z',
+ 望:'M8 2l2 4M2 8l14-2M5 8v7l9-2M15 17q4-5 4-13l10-2-1 15-4-2M19 8l9-2M18 12l10-2M6 20l21-2M8 25l17-2M16 20v9M3 30l28-2'
+});
+
+Object.assign(handStrokes,{
+ 还:'M4 4l5 4M2 15l6-2-2 8 3 3-6 3M8 25q8 5 23 3M13 6l17-2M23 6Q20 13 11 19M20 12l-1 12M24 13l7 6',
+ 有:'M3 10l27-4M17 2Q11 16 2 21M10 29l2-15 15-2-1 18-5-2M12 19l14-2M11 24l14-2',
+ 下:'M3 8l28-3M16 7l-1 23M18 13l10 6',
+ 长:'M10 3v27l8-5M27 4l-12 9M2 18l29-4M17 17q6 10 15 11',
+ 椅:'M2 11l9-2M7 3L6 30M6 12l-5 10M8 15l4 4M14 7l16-2M22 2q0 8-8 12M22 8l8 5M12 17l20-2M15 20l7-1v6l-7 1zM28 16l-1 14-4-2',
+ 灯:'M3 10l2 7M9 3q1 19-7 26M9 14l5-6M9 19l6 7M15 7l17-2M24 6v23l-6-2',
+ 树:'M2 11l9-2M7 3L6 30M6 12l-5 10M8 15l4 4M12 8l7-1q-1 12-8 20M12 12l9 13M21 11l11-2M28 3v26l-5-2M21 15l3 4',
+ 这:'M4 5l4 4M2 15l6-1-3 8 3 2-6 4M8 25q9 5 23 3M17 2l5 4M12 10l19-3M26 10q-4 10-14 14M14 13l15 10',
+ 谁:'M4 4l4 4M2 14l6-1-1 13 6-5M18 3L11 15M15 10v20M22 2l4 5M16 11l15-3M16 16l13-2M16 22l13-2M16 28l16-2M23 10l-1 16'
+});
+
+Object.assign(handStrokes,{
+ 挽:'M2 11l10-2M8 3L7 28l-4-3M2 20l10-5M18 3l-6 9M16 7l9-2-5 7M13 13l1 7M14 13l15-2-1 7-14 1M21 12q0 13-11 18M23 19q-3 13 7 9l1-5',
+ 留:'M13 3L5 6l-1 9 9-5M10 8l5 5M17 6l12-2-2 10-4-2M21 6l-5 9M7 18l1 12M7 18l19-2-1 13M8 23l16-1M16 18v10M8 29l17-1',
+ 记:'M4 4l5 4M2 14l6-1-1 14 6-5M14 7l13-2-1 10M15 16l12-1M15 14q-2 13 2 14t12-1l1-5',
+ 录:'M7 5l18-2-2 11M8 10l15-2M3 16l27-3M16 15l-1 15-5-3M5 19l5 3M3 28l11-6M26 17l-6 5M17 18l13 10',
+ 放:'M6 3l3 4M2 12l13-3M8 11q-1 10-6 16M7 17l6-2-2 13-4-2M21 3l-7 14M18 12l13-3M26 11q-1 12-12 19M17 15q5 10 13 13',
+ 跟:'M3 6l1 9 8-2 1-9-10 2M8 15v10M3 19v9l11-5M8 20l5-2M17 5l-1 24 6-4M17 5l10-2-1 12-9 1M18 10l8-2M29 16l-6 5M19 16l11 12',
+ 着:'M10 2l3 4M22 2l-4 5M6 8l21-2M7 12l19-2M3 16l27-2M16 8Q14 21 2 26M11 19l1 12M11 19l15-2-1 13M12 23l13-2M12 26l12-1M12 30l13-1'
+});
 function applyHand(heading){
   const label=heading.querySelector(".title-label");
   const words=Array.from(label.textContent);
@@ -1613,14 +1894,14 @@ document.querySelectorAll("canvas[data-drawing]").forEach(canvas=>{
   const story = sections[0];
   const galleryTop = () => document.getElementById('threshold').offsetTop;
   drops.forEach((drop, index) => {
-    drop.addEventListener('click', () => {
+    drop.addEventListener('click', () => { if(window.leaveRecap?.(index)||window.freeChapter?.(index))return;
       const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
       if (index < 2) {
         window.scrollTo({top:index ? galleryTop() : 0, behavior});
         return;
       }
       document.body.classList.remove('park-locked');
-      let target = sections[index];
+      if(index>=3&&!document.body.dataset.route)index=2;else if(index>=4&&document.body.dataset.route==='hunt')index=3;let target = sections[index];
       if (index === 3 && selected < 0) {
         target = sections[2];
         target.querySelector('.park-instruction').textContent = '先选好你要扮演的角色，再去找材料。';
@@ -1657,6 +1938,6 @@ document.querySelectorAll("canvas[data-drawing]").forEach(canvas=>{
   updateWaterProgress();
 })();
 </script><script>
-</script><script>globalThis.parkModels=["./park/actors/01.glb","./park/actors/02.glb","./park/actors/03.glb","./park/actors/04.glb","./park/actors/05.glb","./park/actors/06.glb","./park/actors/07.glb"]</script><script src="./park/workshop.js?v=hands1"></script><script src="./park/intro.js?v=hands2"></script></body></html>
+</script><script>globalThis.parkModels=["./park/actors/01.glb","./park/actors/02.glb","./park/actors/03.glb","./park/actors/04.glb","./park/actors/05.glb","./park/actors/06.glb","./park/actors/07.glb"]</script><script src="./park/workshop.js?v=quietstone1"></script><script src="./park/intro.js?v=quietstone1"></script></body></html>
 
 
