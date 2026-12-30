@@ -748,18 +748,13 @@ body.dusk-loop{overflow:hidden}
 #morning [data-place] .hand-lettering path{stroke-width:2.25}
 #morning [data-place].reading .hand-lettering{transform:translateZ(0)}
 </style><style>#lab .sky-controls{--cream:#faf6df;--sage:#203d30}
-#lab .field-kit{width:220px;border-radius:18px;background:#193328b8;color:var(--cream);border:1px solid #fffde333;padding:5px 6px 0;backdrop-filter:blur(9px);margin-top:5px}
+#lab .field-kit{width:220px;border-radius:18px;background:#193328b8;color:var(--cream);border:1px solid #fffde333;padding:5px 6px;backdrop-filter:blur(9px);margin-top:5px}
 #lab #grounds{display:flex;touch-action:none;user-select:none;gap:2px}
 #lab #grounds button{flex:1;min-height:46px;padding:3px 4px;gap:4px;font-size:12px;letter-spacing:.02em;border-radius:13px;flex-direction:column;transition:background .2s,color .2s}
 #lab #grounds button[aria-pressed=true]{background:#f5f3db;color:var(--sage);text-shadow:none}
 #grounds i{width:22px;height:12px;border:1px solid;border-radius:2px;opacity:.9;background:linear-gradient(90deg,transparent 37%,currentColor 38% 42%,transparent 43%),linear-gradient(transparent 48%,currentColor 49% 56%,transparent 57%)}
 #grounds :nth-child(2) i{background:radial-gradient(currentColor .6px,transparent .9px) 0 0/5px 4px}
 #grounds :nth-child(3) i{background:linear-gradient(currentColor,currentColor) 0 50%/100% 1px no-repeat,repeating-linear-gradient(90deg,transparent 0 6px,currentColor 6px 7px) top left/100% 50% no-repeat,repeating-linear-gradient(90deg,transparent 0 6px,currentColor 6px 7px) bottom right/115% 50% no-repeat}
-#lab .wetness{display:flex;gap:9px;align-items:center;font-size:12px;white-space:nowrap;padding:0 6px;height:40px}
-.wetness output{min-width:34px;text-align:right;font-variant-numeric:tabular-nums}
-#lab #dose{width:100%;min-width:0;cursor:ew-resize;appearance:none;background:linear-gradient(to right,#b9e3e1 var(--wet),#f5f4df55 var(--wet)) center/100% 3px no-repeat;height:34px;margin:0;touch-action:none}
-#dose::-webkit-slider-thumb{appearance:none;width:13px;height:13px;background:#d3eeeb;border:1px solid ivory;border-radius:50%;box-shadow:0 1px 5px #192d2c99}
-#dose::-moz-range-thumb{width:13px;height:13px;background:#d3eeeb;border:1px solid ivory;border-radius:50%}
 #lab #ink-settings summary{margin-top:5px;min-height:32px;padding:0 12px;border-radius:24px;background:#19332877}
 #lab .wind-switch{width:182px}
 #lab.has-trace .sky-controls:not(:hover,:focus-within,:has(details[open])){opacity:.87}
@@ -786,11 +781,9 @@ body.dusk-loop{overflow:hidden}
 #assembly[data-step="4"] #bench-guide:before{display:none}
 #assembly #bench-guide{pointer-events:none}
 @media(max-width:760px){
- #lab .field-kit{width:min(47vw,186px);padding:4px 3px 0}
+ #lab .field-kit{width:min(47vw,186px);padding:4px 3px}
  #lab .wind-switch{width:min(44vw,155px)}
  #lab #grounds button{font-size:11px;padding:0 2px;min-height:41px;gap:3px}
- #lab .wetness{height:34px;gap:5px;font-size:11px;padding:0 4px}
- #lab .wetness output{min-width:29px}
  #lab .ink-heading{max-width:42%}
  #lab #ink-settings summary{min-height:29px}
  #lab .ink-options{max-height:calc(93svh - 218px)}
@@ -802,7 +795,6 @@ body.dusk-loop{overflow:hidden}
  #lab .field-kit{margin:0}
  #lab #ink-settings .ink-options{right:100%;top:auto;bottom:0}
  #lab #grounds button{min-height:38px}
- #lab .wetness{height:31px}
  #assembly #bench-turn:not([hidden]){display:block;font-size:11px;margin:0}
  #assembly .bench-bottom{gap:1px;bottom:32px}
 }
@@ -925,11 +917,7 @@ body.dusk-loop{overflow:hidden}
     <button aria-pressed="false"><i></i>水泥地</button>
     <button aria-pressed="false"><i></i>多孔砖面</button>
   </div>
-  <label class="wetness"><span>蘸水量</span>
-    <input id="amount" type="hidden" value="60%">
-    <input id="dose" type="range" min="10" max="100" step="5" value="60" aria-label="蘸水量">
-    <output for="dose">60%</output>
-  </label>
+  <input id="amount" type="hidden" value="60%">
 </div><details id="ink-settings">
       <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h3m5 0h12M2 17h12m5 0h3"/><circle cx="7.5" cy="7" r="2.5"/><circle cx="16.5" cy="17" r="2.5"/></svg>笔法</summary>
       <div class="ink-options">
@@ -1669,6 +1657,6 @@ document.querySelectorAll("canvas[data-drawing]").forEach(canvas=>{
   updateWaterProgress();
 })();
 </script><script>
-</script><script>globalThis.parkModels=["./park/actors/01.glb","./park/actors/02.glb","./park/actors/03.glb","./park/actors/04.glb","./park/actors/05.glb","./park/actors/06.glb","./park/actors/07.glb"]</script><script src="./park/workshop.js?v=hands1"></script><script src="./park/intro.js?v=hands1"></script></body></html>
+</script><script>globalThis.parkModels=["./park/actors/01.glb","./park/actors/02.glb","./park/actors/03.glb","./park/actors/04.glb","./park/actors/05.glb","./park/actors/06.glb","./park/actors/07.glb"]</script><script src="./park/workshop.js?v=hands1"></script><script src="./park/intro.js?v=hands2"></script></body></html>
 
 
