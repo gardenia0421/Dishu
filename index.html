@@ -1518,21 +1518,12 @@ function saveTrip(){
  document.body.dataset.finished='true';
  try{localStorage.setItem(completionKey,JSON.stringify(saved))}catch{}
 }
-function restoreTrip(){
- if(!saved)return;
- foragingFrame.contentWindow.postMessage({type:'restore-bag',...saved},'*');
-}
 if(saved){
  document.body.dataset.finished='true';
  assembly.dataset.bag=saved.bag.join(',');
  assembly.dataset.materials=saved.chosen.join(',');
  changeWriter(saved.writer);
- foragingFrame.addEventListener('load',restoreTrip,{once:true});
- restoreTrip();
 }
-window.addEventListener('message',event=>{
- if(event.source===foragingFrame.contentWindow&&event.data?.type==='bag-ready')restoreTrip();
-});
 new MutationObserver(()=>{
  if(lab.dataset.moment==='end')saveTrip();
 }).observe(lab,{attributes:true,attributeFilter:['data-moment']});
